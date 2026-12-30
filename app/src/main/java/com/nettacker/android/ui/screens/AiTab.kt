@@ -51,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nettacker.android.ui.AppViewModel
 import com.nettacker.android.ui.ChatItem
+import com.nettacker.android.ui.components.LogHeaderRow
 import com.nettacker.android.ui.components.TerminalCard
 import com.nettacker.android.ui.components.TerminalLog
 import com.nettacker.android.ui.theme.ErrorRed
@@ -60,6 +61,7 @@ import com.nettacker.android.ui.theme.SurfaceCard
 import com.nettacker.android.ui.theme.TerminalBorder
 import com.nettacker.android.ui.theme.TextPrimary
 import com.nettacker.android.ui.theme.TextSecondary
+import com.nettacker.android.util.LogExport
 
 @Composable
 fun AiTab(vm: AppViewModel, onOpenSettings: () -> Unit) {
@@ -151,17 +153,23 @@ fun AiTab(vm: AppViewModel, onOpenSettings: () -> Unit) {
                             .border(1.dp, TerminalBorder, RoundedCornerShape(10.dp))
                             .padding(10.dp)
                     ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(
-                                if (scan.running) "LOG SCAN • berjalan" else "LOG SCAN • selesai",
-                                color = if (scan.running) MatrixGreen else TextSecondary,
-                                fontSize = 11.sp, fontWeight = FontWeight.Bold
-                            )
-                            if (scan.resultSummary != null) {
-                                Spacer(Modifier.width(8.dp))
-                                Text(scan.resultSummary!!, color = TextSecondary, fontSize = 11.sp)
+                        LogHeaderRow(
+                            title = if (scan.running) "LOG SCAN • berjalan" else "LOG SCAN • selesai",
+                            running = scan.running,
+                            summary = scan.resultSummary,
+                            onSave = {
+                                val r = LogExport.saveAndShare(
+                                    context,
+                                    command = scan.command.ifBlank { editedCommand },
+                                    running = scan.running,
+                                    resultSummary = scan.resultSummary,
+                                    error = scan.error,
+                                    lines = scan.lines
+                                )
+                                r.onSuccess { vm.showMessage("Log disimpan: ${it.name}") }
+                                    .onFailure { vm.showMessage("Gagal simpan log: ${it.message}") }
                             }
-                        }
+                        )
                         Spacer(Modifier.height(6.dp))
                         TerminalLog(lines = scan.lines, maxHeight = 260)
                         if (scan.error != null) {

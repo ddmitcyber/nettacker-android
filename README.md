@@ -7,7 +7,7 @@ lewat **Chaquopy** (Python 3.11). Semua fitur berjalan lokal di perangkat, arm64
 
 [**app-debug.apk (v1.0.0, ±61 MB)**](https://github.com/ddmitcyber/nettacker-android/releases/download/v1.0.0/app-debug.apk) — arm64-v8a, minSdk 26.
 Halaman rilis: https://github.com/ddmitcyber/nettacker-android/releases/tag/v1.0.0
-SHA-256: `4d5dfd1d332d023db97369b0fb44af6dc0c4f7da0ddee1befd72493d12fb2b40`
+SHA-256: `c3417d2f76d5f384baaca4ed09ad197fdc265700c2d5f7379877cf4db456006e`
 
 > ⚠️ **Hanya untuk pengujian keamanan yang sah.** Scan hanya boleh dijalankan ke target milik
 > sendiri atau target yang Anda punya izin tertulis. Aplikasi menampilkan dialog peringatan
@@ -22,7 +22,7 @@ SHA-256: `4d5dfd1d332d023db97369b0fb44af6dc0c4f7da0ddee1befd72493d12fb2b40`
 | Nettacker sumber | `nettacker-src` = commit `295d2a4a5ce7a3257ab79aae916becb63a2ab779` (master, versi 0.4.2-dev) |
 | Nettacker terpasang (pip) | **0.4.1** (`nettacker==0.4.1`, release "QUIN") |
 | Versi di aplikasi | Chaquopy `pip install nettacker==0.4.1`, About screen menampilkan `0.4.1` |
-| APK debug | `app/build/outputs/apk/debug/app-debug.apk` — **±60,6 MB** (63.547.735 byte) |
+| APK debug | `app/build/outputs/apk/debug/app-debug.apk` — **±60,6 MB** (63.566.154 byte) |
 | Modul YAML di dalam APK | **158 file YAML** di `assets/chaquopy/requirements-common.imy`: **134 modul** (`nettacker/modules/**.yaml`) + 24 file locale (`nettacker/locale/*.yaml`) |
 | Manual di assets | `app/src/main/assets/nettacker_manual.txt` (±15,4 KB) — dibuat dari output asli `--help`, `--show-all-modules` & `--show-all-profiles` (flag list, 127 profile, 134 modul) |
 | Modul yang dikenal aplikasi | **134 modul** (sama dengan jumlah YAML modul di paket pip; `icmp_scan` dikenal tapi ditolak/di-hide di UI) |
@@ -242,8 +242,14 @@ tidak punya `sem_open`). `-t`/`-M` maks 10.
   tampil di kartu terminal (hijau monospace, bisa diedit), tombol **Jalankan** / **Salin**;
   log real-time + **Stop**; hasil JSON (maks 8000 char) dijelaskan AI dalam Bahasa Indonesia;
   follow-up dalam chat yang sama (riwayat 10 pesan terakhir).
-- **Manual** — form target + checkbox 134 modul + tombol Scan; terminal bebas dengan validasi
-  yang sama; riwayat perintah bisa dipanggil ulang.
+- **Manual** — form target + tombol **Scan** & kartu terminal (**Jalankan/Salin/Stop**) di atas
+  daftar modul; saat Scan/Jalankan ditekan, daftar modul disembunyikan otomatis (bisa ditampilkan
+  lagi lewat "Tampilkan modul"); checkbox 134 modul; terminal bebas dengan validasi yang sama;
+  riwayat perintah bisa dipanggil ulang.
+- **Simpan log .txt** — setiap kartu log (Manual & AI) punya tombol **Simpan .txt**: log ditulis ke
+  `<externalFilesDir>/logs/nettacker_log_<waktu>.txt` (berisi waktu, versi app/Android/Nettacker,
+  perintah, status, ringkasan, error, dan seluruh baris log) lalu share sheet terbuka untuk
+  mengirim file ke developer. Memakai `FileProvider`, tanpa izin storage tambahan.
 - **Riwayat** — daftar scan (waktu, target, perintah, jumlah temuan), detail + penjelasan AI,
   hapus satu / semua.
 - **Pengaturan** — BYOK: preset NVIDIA NIM / OpenRouter / Cloudflare / Groq / Kustom, Base URL

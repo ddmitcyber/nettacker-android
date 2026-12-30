@@ -52,6 +52,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nettacker.android.engine.CommandValidator
 import com.nettacker.android.ui.AppViewModel
+import com.nettacker.android.ui.components.LogHeaderRow
 import com.nettacker.android.ui.components.TerminalCard
 import com.nettacker.android.ui.components.TerminalLog
 import com.nettacker.android.ui.theme.ErrorRed
@@ -61,6 +62,7 @@ import com.nettacker.android.ui.theme.SurfaceCard
 import com.nettacker.android.ui.theme.TerminalBorder
 import com.nettacker.android.ui.theme.TextPrimary
 import com.nettacker.android.ui.theme.TextSecondary
+import com.nettacker.android.util.LogExport
 
 @Composable
 fun ManualTab(vm: AppViewModel) {
@@ -90,13 +92,13 @@ fun ManualTab(vm: AppViewModel) {
 private fun ScanForm(vm: AppViewModel) {
     val modules by vm.modules.collectAsStateCompat()
     val scan by vm.scan.collectAsStateCompat()
-    val engine by vm.engine.collectAsStateCompat()
     val ctx = LocalContext.current
 
     var target by rememberSaveable { mutableStateOf("") }
     var threads by rememberSaveable { mutableStateOf("5") }
     var timeout by rememberSaveable { mutableStateOf("10") }
     var search by rememberSaveable { mutableStateOf("") }
+    var modulesVisible by rememberSaveable { mutableStateOf(true) }
     val selected = remember { mutableStateListOf<String>() }
 
     val filtered = remember(modules, search) {
@@ -104,6 +106,19 @@ private fun ScanForm(vm: AppViewModel) {
         if (q.isEmpty()) modules else modules.filter {
             it.name.lowercase().contains(q) || it.description.lowercase().contains(q)
         }
+    }
+
+    val t = threads.toIntOrNull()?.coerceIn(1, 10) ?: 5
+    val to = timeout.toIntOrNull()?.coerceAtLeast(1) ?: 10
+    val mods = selected.joinToString(",")
+    val cmd = if (target.isBlank() || mods.isEmpty()) "" else
+        "nettacker -i $target -m $mods -t $t -T $to"
+
+    fun startScan(c: String) {
+        // Sembunyikan daftar modul dulu supaya kartu terminal & log langsung terlihat.
+        modulesVisible = false
+        vm.rememberCommand(c)
+        vm.runScan(c, withAiExplain = false)
     }
 
     LazyColumn(
@@ -144,81 +159,8 @@ private fun ScanForm(vm: AppViewModel) {
             }
         }
         item {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                OutlinedTextField(
-                    value = search,
-                    onValueChange = { search = it },
-                    modifier = Modifier.weight(1f),
-                    placeholder = { Text("Cari modul…", fontSize = 12.sp) },
-                    singleLine = true,
-                    leadingIcon = { Icon(Icons.Default.Search, null, tint = TextSecondary) },
-                    colors = tfColors(),
-                    textStyle = androidx.compose.ui.text.TextStyle(color = TextPrimary, fontSize = 13.sp)
-                )
-            }
-        }
-        item {
-            Text(
-                "Modul (${selected.size} dipilih dari ${modules.size})",
-                color = MatrixGreenDim, fontSize = 11.sp, fontWeight = FontWeight.Bold
-            )
-        }
-        item {
-            // Catatan modul raw socket
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(8.dp))
-                    .background(Color(0xFF1E1A08))
-                    .border(1.dp, Color(0xFF5A4A10), RoundedCornerShape(8.dp))
-                    .padding(8.dp)
-            ) {
-                Text(
-                    "Modul raw socket (icmp_scan) tidak ditawarkan: butuh akses root/raw socket yang tidak tersedia di Android tanpa root.",
-                    color = Color(0xFFFFD27A), fontSize = 11.sp
-                )
-            }
-        }
-        items(filtered, key = { it.name }) { m ->
-            val checked = m.name in selected
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(8.dp))
-                    .background(if (checked) Color(0xFF10261A) else SurfaceCard)
-                    .clickable {
-                        if (checked) selected.remove(m.name) else selected.add(m.name)
-                    }
-                    .padding(horizontal = 6.dp, vertical = 2.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Checkbox(
-                    checked = checked,
-                    onCheckedChange = { if (it) selected.add(m.name) else selected.remove(m.name) },
-                    colors = CheckboxDefaults.colors(checkedColor = MatrixGreen, uncheckedColor = TextSecondary)
-                )
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(m.name, color = MatrixGreen, fontFamily = FontFamily.Monospace, fontSize = 12.sp)
-                    if (m.description.isNotBlank()) {
-                        Text(m.description, color = TextSecondary, fontSize = 10.sp, maxLines = 2)
-                    }
-                }
-                if (m.severity.isNotBlank()) {
-                    Text("S${m.severity}", color = MatrixGreenDim, fontSize = 10.sp)
-                }
-            }
-        }
-        item {
-            val t = threads.toIntOrNull()?.coerceIn(1, 10) ?: 5
-            val to = timeout.toIntOrNull()?.coerceAtLeast(1) ?: 10
-            val mods = selected.joinToString(",")
-            val cmd = if (target.isBlank() || mods.isEmpty()) "" else
-                "nettacker -i $target -m $mods -t $t -T $to"
             Button(
-                onClick = {
-                    vm.rememberCommand(cmd)
-                    vm.runScan(cmd, withAiExplain = false)
-                },
+                onClick = { startScan(cmd) },
                 enabled = cmd.isNotBlank() && !scan.running,
                 modifier = Modifier.fillMaxWidth(),
                 colors = ButtonDefaults.buttonColors(containerColor = MatrixGreen, contentColor = Color.Black)
@@ -228,15 +170,10 @@ private fun ScanForm(vm: AppViewModel) {
         }
         item {
             TerminalCard(
-                command = if (target.isBlank() || selected.isEmpty()) "" else
-                    "nettacker -i $target -m ${selected.joinToString(",")} -t ${threads.toIntOrNull()?.coerceIn(1, 10) ?: 5} -T ${timeout.toIntOrNull()?.coerceAtLeast(1) ?: 10}",
+                command = cmd,
                 running = scan.running,
-                onRun = {
-                    val c = "nettacker -i $target -m ${selected.joinToString(",")} -t ${threads.toIntOrNull()?.coerceIn(1, 10) ?: 5} -T ${timeout.toIntOrNull()?.coerceAtLeast(1) ?: 10}"
-                    vm.rememberCommand(c)
-                    vm.runScan(c, withAiExplain = false)
-                },
-                onCopy = { copyToClipboard(ctx, "nettacker -i $target -m ${selected.joinToString(",")} -t ${threads.toIntOrNull()?.coerceIn(1, 10) ?: 5} -T ${timeout.toIntOrNull()?.coerceAtLeast(1) ?: 10}"); vm.showMessage("Disalin") },
+                onRun = { startScan(cmd) },
+                onCopy = { copyToClipboard(ctx, cmd); vm.showMessage("Disalin") },
                 onStop = { vm.stopScan() },
                 hint = "Perintah dibentuk dari form lalu divalidasi aturan Kotlin."
             )
@@ -251,21 +188,109 @@ private fun ScanForm(vm: AppViewModel) {
                         .border(1.dp, TerminalBorder, RoundedCornerShape(10.dp))
                         .padding(8.dp)
                 ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            if (scan.running) "LOG • berjalan" else "LOG • selesai",
-                            color = if (scan.running) MatrixGreen else TextSecondary,
-                            fontSize = 11.sp, fontWeight = FontWeight.Bold
-                        )
-                        if (scan.resultSummary != null) {
-                            Spacer(Modifier.width(8.dp))
-                            Text(scan.resultSummary!!, color = TextSecondary, fontSize = 11.sp)
+                    LogHeaderRow(
+                        title = if (scan.running) "LOG • berjalan" else "LOG • selesai",
+                        running = scan.running,
+                        summary = scan.resultSummary,
+                        onSave = {
+                            val r = LogExport.saveAndShare(
+                                ctx,
+                                command = scan.command.ifBlank { cmd },
+                                running = scan.running,
+                                resultSummary = scan.resultSummary,
+                                error = scan.error,
+                                lines = scan.lines
+                            )
+                            r.onSuccess { vm.showMessage("Log disimpan: ${it.name}") }
+                                .onFailure { vm.showMessage("Gagal simpan log: ${it.message}") }
                         }
-                    }
+                    )
                     Spacer(Modifier.height(6.dp))
                     TerminalLog(lines = scan.lines, maxHeight = 300)
                     if (scan.error != null) {
                         Text("Error: ${scan.error}", color = ErrorRed, fontSize = 11.sp, modifier = Modifier.padding(top = 6.dp))
+                    }
+                }
+            }
+        }
+        item {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    "Modul (${selected.size} dipilih dari ${modules.size})",
+                    color = MatrixGreenDim, fontSize = 11.sp, fontWeight = FontWeight.Bold,
+                    modifier = Modifier.weight(1f)
+                )
+                Text(
+                    if (modulesVisible) "Sembunyikan modul" else "Tampilkan modul",
+                    color = MatrixGreen, fontSize = 11.sp, fontWeight = FontWeight.Bold,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(6.dp))
+                        .border(1.dp, TerminalBorder, RoundedCornerShape(6.dp))
+                        .clickable { modulesVisible = !modulesVisible }
+                        .padding(horizontal = 8.dp, vertical = 4.dp)
+                )
+            }
+        }
+        if (modulesVisible) {
+            item {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    OutlinedTextField(
+                        value = search,
+                        onValueChange = { search = it },
+                        modifier = Modifier.weight(1f),
+                        placeholder = { Text("Cari modul…", fontSize = 12.sp) },
+                        singleLine = true,
+                        leadingIcon = { Icon(Icons.Default.Search, null, tint = TextSecondary) },
+                        colors = tfColors(),
+                        textStyle = androidx.compose.ui.text.TextStyle(color = TextPrimary, fontSize = 13.sp)
+                    )
+                }
+            }
+            item {
+                // Catatan modul raw socket
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(Color(0xFF1E1A08))
+                        .border(1.dp, Color(0xFF5A4A10), RoundedCornerShape(8.dp))
+                        .padding(8.dp)
+                ) {
+                    Text(
+                        "Modul raw socket (icmp_scan) tidak ditawarkan: butuh akses root/raw socket yang tidak tersedia di Android tanpa root.",
+                        color = Color(0xFFFFD27A), fontSize = 11.sp
+                    )
+                }
+            }
+            items(filtered, key = { it.name }) { m ->
+                val checked = m.name in selected
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(if (checked) Color(0xFF10261A) else SurfaceCard)
+                        .clickable {
+                            if (checked) selected.remove(m.name) else selected.add(m.name)
+                        }
+                        .padding(horizontal = 6.dp, vertical = 2.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Checkbox(
+                        checked = checked,
+                        onCheckedChange = { if (it) selected.add(m.name) else selected.remove(m.name) },
+                        colors = CheckboxDefaults.colors(checkedColor = MatrixGreen, uncheckedColor = TextSecondary)
+                    )
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(m.name, color = MatrixGreen, fontFamily = FontFamily.Monospace, fontSize = 12.sp)
+                        if (m.description.isNotBlank()) {
+                            Text(m.description, color = TextSecondary, fontSize = 10.sp, maxLines = 2)
+                        }
+                    }
+                    if (m.severity.isNotBlank()) {
+                        Text("S${m.severity}", color = MatrixGreenDim, fontSize = 10.sp)
                     }
                 }
             }
@@ -339,17 +364,23 @@ private fun FreeTerminal(vm: AppViewModel) {
                         .border(1.dp, TerminalBorder, RoundedCornerShape(10.dp))
                         .padding(8.dp)
                 ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            if (scan.running) "LOG • berjalan" else "LOG • selesai",
-                            color = if (scan.running) MatrixGreen else TextSecondary,
-                            fontSize = 11.sp, fontWeight = FontWeight.Bold
-                        )
-                        if (scan.resultSummary != null) {
-                            Spacer(Modifier.width(8.dp))
-                            Text(scan.resultSummary!!, color = TextSecondary, fontSize = 11.sp)
+                    LogHeaderRow(
+                        title = if (scan.running) "LOG • berjalan" else "LOG • selesai",
+                        running = scan.running,
+                        summary = scan.resultSummary,
+                        onSave = {
+                            val r = LogExport.saveAndShare(
+                                ctx,
+                                command = scan.command.ifBlank { command },
+                                running = scan.running,
+                                resultSummary = scan.resultSummary,
+                                error = scan.error,
+                                lines = scan.lines
+                            )
+                            r.onSuccess { vm.showMessage("Log disimpan: ${it.name}") }
+                                .onFailure { vm.showMessage("Gagal simpan log: ${it.message}") }
                         }
-                    }
+                    )
                     Spacer(Modifier.height(6.dp))
                     TerminalLog(lines = scan.lines, maxHeight = 320)
                     if (scan.error != null) {

@@ -16,6 +16,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -149,6 +150,58 @@ private fun Modifier.clickableIf(enabled: Boolean, onClick: () -> Unit): Modifie
             onClick = onClick
         )
     )
+}
+
+
+/** Header kartu log: judul status + ringkasan + tombol "Simpan .txt". */
+@Composable
+fun LogHeaderRow(
+    title: String,
+    running: Boolean,
+    summary: String?,
+    onSave: (() -> Unit)? = null
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = title,
+            color = if (running) MatrixGreen else TextSecondary,
+            fontSize = 11.sp,
+            fontWeight = FontWeight.Bold
+        )
+        if (!summary.isNullOrBlank()) {
+            Spacer(Modifier.width(8.dp))
+            Text(
+                text = summary,
+                color = TextSecondary,
+                fontSize = 11.sp,
+                maxLines = 1,
+                modifier = Modifier.weight(1f)
+            )
+        } else {
+            Spacer(Modifier.weight(1f))
+        }
+        if (onSave != null) {
+            Row(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(6.dp))
+                    .border(1.dp, TerminalBorder, RoundedCornerShape(6.dp))
+                    .clickable(onClick = onSave)
+                    .padding(horizontal = 8.dp, vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    Icons.Default.Save, null,
+                    tint = MatrixGreen,
+                    modifier = Modifier.size(14.dp)
+                )
+                Spacer(Modifier.width(4.dp))
+                Text("Simpan .txt", color = MatrixGreen, fontSize = 10.sp, fontWeight = FontWeight.SemiBold)
+            }
+        }
+    }
 }
 
 /** Terminal log view: monospace hijau di atas hitam, auto-scroll ke bawah. */
