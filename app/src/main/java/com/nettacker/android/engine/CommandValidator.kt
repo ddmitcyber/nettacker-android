@@ -25,7 +25,6 @@ object CommandValidator {
         "-u", "--usernames",
         "-p", "--passwords",
         "--profile",
-        "--ping-before-scan",
         "--method-args",
         "--modules-extra-args",
         "--retries",
@@ -41,8 +40,11 @@ object CommandValidator {
     )
 
     private val BOOLEAN_FLAGS: Set<String> = setOf(
-        "-s", "--sub-domains", "-r", "--range", "--ping-before-scan", "-v", "--verbose"
+        "-s", "--sub-domains", "-r", "--range", "-v", "--verbose"
     )
+
+    /** Opsi yang dibuang dari perintah buatan AI (tidak didukung di lingkungan aplikasi). */
+    private val AI_STRIPPED_FLAGS: Set<String> = setOf("--ping-before-scan")
 
     /** Modul raw socket yang tidak boleh ditawarkan / dipakai. */
     val RAW_SOCKET_MODULES: Set<String> = setOf("icmp_scan", "icmp")
@@ -56,9 +58,31 @@ object CommandValidator {
         val args: List<String>
     )
 
+    /** Hasil pembersihan perintah AI: perintah bersih + opsi yang dibuang. */
+    data class Sanitized(
+        val command: String,
+        val removed: List<String>
+    )
+
     sealed class Result {
         data class Valid(val parsed: Parsed, val normalizedCommand: String) : Result()
         data class Invalid(val reason: String) : Result()
+    }
+
+    /**
+     * Buang opsi yang tidak didukung di aplikasi dari perintah buatan AI.
+     * Opsi dibuang per token (bukan regex) agar tanda kutip tetap dihormati;
+     * perintah yang mengandung karakter shell terlarang dibiarkan apa adanya
+     * supaya tetap ditolak oleh [validate].
+     */
+    fun sanitizeAiCommand(input: String): Sanitized {
+        val raw = input.trim()
+        if (raw.isEmpty() || raw.any { it in FORBIDDEN_CHARS }) return Sanitized(raw, emptyList())
+        val tokens = tokenize(raw) ?: return Sanitized(raw, emptyList())
+        val removed = tokens.filter { it in AI_STRIPPED_FLAGS }
+        if (removed.isEmpty()) return Sanitized(raw, emptyList())
+        val kept = tokens.filterNot { it in AI_STRIPPED_FLAGS }
+        return Sanitized(kept.joinToString(" ") { quoteIfNeeded(it) }, removed)
     }
 
     fun validate(input: String, knownModules: Set<String>): Result {

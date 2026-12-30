@@ -220,7 +220,8 @@ app/src/main/
 
 - split argumen; tolak karakter shell `` ; & | > < ` $ ( ) `` dan newline
 - kata pertama harus `nettacker`
-- allowlist flag: `-i -l -m -x -g -s -r -t -M -T -w -u -p --profile --ping-before-scan --method-args --retries -v`
+- allowlist flag: `-i -l -m -x -g -s -r -t -M -T -w -u -p --profile --method-args --retries -v`
+- `--ping-before-scan` tidak didukung: dibuang dari allowlist; pada perintah buatan AI opsi ini dihapus otomatis dan dicatat di log
 - `-t` dan `-M` dipaksa maks 10
 - `-o` dibuang; aplikasi menambah `-o <path>.json` sendiri
 - `-m` / `-x` divalidasi ke 134 modul asli; wildcard `*_vuln` dan `*_brute` diizinkan

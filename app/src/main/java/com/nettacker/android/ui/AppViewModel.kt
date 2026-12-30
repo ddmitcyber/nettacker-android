@@ -314,7 +314,17 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
      */
     fun runScan(rawCommand: String, withAiExplain: Boolean) {
         if (_scan.value.running) { showMessage("Scan masih berjalan."); return }
-        val cmd = rawCommand.trim()
+        var cmd = rawCommand.trim()
+        val removedAiOptions = mutableListOf<String>()
+        if (withAiExplain) {
+            // Perintah buatan AI: buang opsi yang tidak didukung, sisanya tetap dijalankan.
+            val sanitized = CommandValidator.sanitizeAiCommand(cmd)
+            cmd = sanitized.command
+            removedAiOptions.addAll(sanitized.removed)
+            if (removedAiOptions.isNotEmpty()) {
+                showMessage("Opsi ${removedAiOptions.joinToString(", ")} dihapus (tidak didukung di aplikasi ini).")
+            }
+        }
         val result = CommandValidator.validate(cmd, knownModuleNames)
         when (result) {
             is CommandValidator.Result.Invalid -> {
@@ -327,7 +337,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                     _showDisclaimer.value = true
                     return
                 }
-                startValidatedScan(result, cmd, withAiExplain)
+                startValidatedScan(result, cmd, withAiExplain, removedAiOptions)
             }
         }
     }
@@ -345,14 +355,23 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         pendingRetry = null
     }
 
-    private fun startValidatedScan(valid: CommandValidator.Result.Valid, original: String, withAiExplain: Boolean) {
+    private fun startValidatedScan(
+        valid: CommandValidator.Result.Valid,
+        original: String,
+        withAiExplain: Boolean,
+        removedOptions: List<String> = emptyList()
+    ) {
         val args = valid.parsed.args
         val outFile = File(getApplication<Application>().filesDir, "results/result_${System.currentTimeMillis()}.json")
         outFile.parentFile?.mkdirs()
 
         scanJob = viewModelScope.launch {
-            _scan.value = ScanUiState(running = true, lines = listOf("$ nettacker ${args.joinToString(" ")}"), command = valid.normalizedCommand)
+            val notices = removedOptions.map {
+                "[peringatan] Opsi $it dihapus: tidak didukung di lingkungan aplikasi ini."
+            }
+            _scan.value = ScanUiState(running = true, lines = notices + "$ nettacker ${args.joinToString(" ")}", command = valid.normalizedCommand)
             val lines = mutableListOf<String>()
+            lines.addAll(notices)
             lines.add("$ nettacker ${args.joinToString(" ")}")
             val outcome = PythonEngine.scan(args, outFile.absolutePath) { line ->
                 synchronized(lines) {

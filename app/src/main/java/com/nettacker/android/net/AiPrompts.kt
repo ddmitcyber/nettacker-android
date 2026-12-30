@@ -45,6 +45,7 @@ RULES (must follow):
 - Answer ONLY with a single JSON object, no markdown, no code fences, no extra text.
 - Use ONLY flags and modules listed in the MANUAL below. Never invent flags or modules.
 - Never use raw-socket modules (icmp_scan, icmp). Never use --start-api or any --api-* flag. Never use -o/--output.
+- Jangan pernah memakai opsi ping-before-scan. Kalau pengguna meminta cek host hidup, gunakan modul port_scan biasa saja.
 - Threads: -t and -M must be at most 10 (use -t 10 at most).
 - Every command must start with the word: nettacker
 - If the target is missing or unclear, return {"command": null, "explanation": "<question to clarify>", "target": null}.
