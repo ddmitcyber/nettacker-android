@@ -13,7 +13,9 @@ failed scan can never crash the Android app.
 import io
 import json
 import os
+import re
 import sys
+import textwrap
 import threading
 import time
 import traceback
@@ -259,6 +261,112 @@ def _run_thread_mode(app, scan_id, emit):
     return True
 
 
+_LOG_LINE_RE = re.compile(r"^\[\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\]\[")
+_WARN_LINE_RE = re.compile(r"^.*:\d+: [A-Za-z_]*Warning: ")
+
+
+def _is_warning_line(s):
+    if "ResourceWarning" in s:
+        return True
+    if _WARN_LINE_RE.match(s):
+        return True
+    if s.startswith("Exception ignored in:"):
+        return True
+    if "warnings.warn(" in s:
+        return True
+    return False
+
+
+def _is_table_line(s):
+    if s.startswith("+") and s.endswith("+") and all(c in "+-= " for c in s):
+        return True
+    if s.startswith("|") and s.endswith("|"):
+        return True
+    if s.startswith("Software Details: OWASP Nettacker version"):
+        return True
+    return False
+
+
+def _collect_logs(obj, out):
+    if isinstance(obj, dict):
+        for key, value in obj.items():
+            if key == "log" and value:
+                if isinstance(value, str):
+                    out.append(value)
+                else:
+                    out.append(json.dumps(value, ensure_ascii=False, sort_keys=True))
+            else:
+                _collect_logs(value, out)
+    elif isinstance(obj, list):
+        for item in obj:
+            _collect_logs(item, out)
+
+
+def _shorten(text, limit=500):
+    text = re.sub(r"\s+", " ", str(text)).strip()
+    if len(text) <= limit:
+        return text
+    return text[: limit - 3] + "..."
+
+
+def _event_summary_lines(events, max_log_chars=500, wrap_width=100):
+    """Ringkasan pendek per event: modul, port, dan logs yang dibungkus rapi."""
+    lines = []
+    if not events:
+        lines.append("0 event (tidak ada temuan).")
+        return lines
+    for idx, ev in enumerate(events, 1):
+        if not isinstance(ev, dict):
+            continue
+        module = str(ev.get("module_name") or "?")
+        port = ev.get("port")
+        port_s = "-" if port in (None, "") else str(port)
+        target = str(ev.get("target") or "?")
+        lines.append(f"{idx}. modul={module} port={port_s} target={target}")
+        j = ev.get("json_event")
+        if isinstance(j, str):
+            try:
+                j = json.loads(j)
+            except Exception:
+                j = None
+        logs = []
+        _collect_logs(j if j is not None else ev, logs)
+        seen = set()
+        uniq = []
+        for item in logs:
+            short = _shorten(item, max_log_chars)
+            if short and short not in seen:
+                seen.add(short)
+                uniq.append(short)
+        if not uniq:
+            lines.append("   log: Detected")
+        else:
+            for item in uniq:
+                wrapped = textwrap.wrap(item, width=wrap_width) or [""]
+                lines.append("   log: " + wrapped[0])
+                for cont in wrapped[1:]:
+                    lines.append("        " + cont)
+    return lines
+
+
+def summarize_report(out_path, max_chars=4000):
+    """Ringkasan event (bukan JSON/log mentah) untuk dikirim ke AI."""
+    try:
+        if not os.path.exists(out_path):
+            return {"ok": True, "text": "0 event (tidak ada temuan).", "events": 0, "truncated": False}
+        with open(out_path, "r", encoding="utf-8", errors="replace") as f:
+            data = json.load(f)
+        if not isinstance(data, list):
+            data = []
+        text = "\n".join(_event_summary_lines(data))
+        truncated = len(text) > max_chars
+        if truncated:
+            text = text[:max_chars].rsplit("\n", 1)[0] + "\n... (ringkasan dipotong)"
+        return {"ok": True, "text": text, "events": len(data), "truncated": truncated}
+    except Exception as e:
+        return {"ok": False, "error": f"{type(e).__name__}: {e}", "text": "", "events": 0, "truncated": False}
+
+
 def scan(argv, out_path, emit=None):
     """Run a validated Nettacker command in thread mode.
 
@@ -274,8 +382,32 @@ def scan(argv, out_path, emit=None):
     _cancel_event.clear()
     result = {"ok": False, "out_path": out_path, "events": 0, "error": None, "log": []}
     log_tail = []
+    banner_done = [False]
+    prev_warning = [False]
 
     def _emit(line):
+        s = line.strip()
+        if not s:
+            return
+        # Buang banner ASCII di awal output (sebelum baris log Nettacker pertama).
+        if not banner_done[0]:
+            if _LOG_LINE_RE.match(s) or s.startswith(
+                ("ScanID:", "[error]", "[trace]", "no any live service")
+            ):
+                banner_done[0] = True
+            else:
+                return
+        # Buang peringatan Python (ResourceWarning dkk.) beserta baris lanjutannya.
+        if prev_warning[0]:
+            if line[:1].isspace():
+                return
+            prev_warning[0] = False
+        if _is_warning_line(s):
+            prev_warning[0] = True
+            return
+        # Buang tabel texttable mentah; diganti ringkasan event di bawah.
+        if _is_table_line(s):
+            return
         if len(log_tail) < 2000:
             log_tail.append(line)
         try:
@@ -332,7 +464,14 @@ def scan(argv, out_path, emit=None):
             try:
                 with open(out_path, "r", encoding="utf-8", errors="replace") as f:
                     data = json.load(f)
-                events = len(data) if isinstance(data, list) else 0
+                if isinstance(data, list):
+                    events = len(data)
+                    prev_warning[0] = False
+                    _emit("[hasil] Ringkasan event:")
+                    for summary_line in _event_summary_lines(data):
+                        _emit("  " + summary_line)
+                else:
+                    events = 0
             except Exception:
                 events = 0
 

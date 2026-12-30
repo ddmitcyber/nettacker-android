@@ -218,21 +218,34 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    /** Setelah scan selesai: kirim JSON (maks 8000 char) ke AI untuk dijelaskan. */
-    fun explainScanResult(command: String, jsonText: String, events: Int, recordId: Long? = null) {
+    /**
+     * Setelah scan selesai: kirim ringkasan event (bukan log mentah) ke AI untuk dijelaskan.
+     * [summaryOverride] diisi ringkasan dari bridge; bila null, [jsonText] diringkas di sini.
+     */
+    fun explainScanResult(
+        command: String,
+        jsonText: String,
+        events: Int,
+        recordId: Long? = null,
+        summaryOverride: String? = null
+    ) {
         val s = settings.value
         _aiBusy.value = true
         viewModelScope.launch {
             val thinking = ChatItem(id = System.nanoTime(), role = "assistant", content = "", pending = true)
             _chat.update { it + thinking }
             try {
-                val system = AiPrompts.systemPrompt(getApplication(), s.aiLanguage)
-                val prompt = AiPrompts.explainPrompt(s.aiLanguage, command, jsonText, events)
+                val system = AiPrompts.explainSystemPrompt(s.aiLanguage)
+                val summary = summaryOverride?.takeIf { it.isNotBlank() }
+                    ?: AiPrompts.summarizeEvents(jsonText)
+                val prompt = AiPrompts.explainPrompt(s.aiLanguage, command, summary, events)
                 val turns = listOf(
                     ChatTurn("system", system),
                     ChatTurn("user", prompt)
                 )
-                val raw = ai.chat(s, turns, maxTokens = 900, temperature = 0.2)
+                val raw = ai.chat(
+                    s, turns, maxTokens = 4000, temperature = 0.2, lowReasoning = true
+                )
                 val item = ChatItem(id = System.nanoTime(), role = "assistant", content = raw)
                 _chat.update { list -> list.filterNot { it.id == thinking.id } + item }
                 persistChat(item)
@@ -405,6 +418,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             }
 
             val (jsonText, events) = PythonEngine.readReport(outFile.absolutePath, 8000)
+            val (eventSummary, _) = PythonEngine.summarizeReport(outFile.absolutePath, 4000)
             _scan.update { it.copy(events = events, resultSummary = "$events temuan • ${jsonText.length} karakter JSON", resultJson = jsonText, recordId = recordId) }
 
             db.scanDao().updateResult(recordId, "", jsonText, events, "done", null)
@@ -417,7 +431,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                         isError = false
                     ) }
                 } else {
-                    explainScanResult(valid.normalizedCommand, jsonText, events, recordId)
+                    explainScanResult(
+                        valid.normalizedCommand, jsonText, events, recordId,
+                        summaryOverride = eventSummary
+                    )
                 }
             }
         }
@@ -476,14 +493,19 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun describeAiError(e: Throwable): String = when (e) {
-        is AiError.Unauthorized -> "401 — API key salah: ${e.message}"
-        is AiError.NotFound -> "404 — Base URL/model tidak ditemukan: ${e.message}"
-        is AiError.RateLimited -> "429 — Kuota habis: ${e.message}"
-        is AiError.Timeout -> "Timeout — ${e.message}"
-        is AiError.Offline -> "Offline — ${e.message}"
-        is AiError.ServerError -> "Server error — ${e.message}"
-        is AiError.Parse -> "Format respons tidak dikenal: ${e.message}"
-        else -> "Gagal: ${e.javaClass.simpleName}: ${e.message}"
+    fun describeAiError(e: Throwable): String {
+        fun code(e: AiError) = e.httpCode?.let { " (HTTP $it)" } ?: ""
+        return when (e) {
+            is AiError.Unauthorized -> "Autentikasi gagal${code(e)} — API key salah atau tidak diizinkan: ${e.message}"
+            is AiError.NotFound -> "Tidak ditemukan${code(e)} — Base URL/model tidak ditemukan: ${e.message}"
+            is AiError.RateLimited -> "Batas laju${code(e)} — terlalu banyak permintaan / kuota habis: ${e.message}"
+            is AiError.TokenExhausted -> "Token habis${code(e)} — ${e.message}"
+            is AiError.Timeout -> "Timeout — ${e.message}"
+            is AiError.Offline -> "Offline — ${e.message}"
+            is AiError.ServerError -> "Error server${code(e)} — ${e.message}"
+            is AiError.BadRequest -> "Permintaan ditolak${code(e)} — ${e.message}"
+            is AiError.Parse -> "Format respons tidak dikenal — ${e.message}"
+            else -> "Gagal: ${e.javaClass.simpleName}: ${e.message}"
+        }
     }
 }

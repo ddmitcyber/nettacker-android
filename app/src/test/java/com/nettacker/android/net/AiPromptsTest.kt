@@ -59,4 +59,50 @@ class AiPromptsTest {
         assertNotNull(parsed)
         assertEquals(cmd, parsed!!.command)
     }
+
+    @Test
+    fun explainSystemPromptHasConclusionRule() {
+        val prompt = AiPrompts.explainSystemPrompt("id")
+        assertTrue(
+            prompt.contains(
+                "Kalau tidak ada event dari modul yang diminta, jangan menyimpulkan target aman. " +
+                    "Katakan modul itu tidak menghasilkan hasil, pemeriksaannya kemungkinan tidak berjalan, " +
+                    "dan hasilnya tidak diketahui. Sebutkan buktinya kalau ada, misalnya respons 400 atau " +
+                    "ssl_flag false. Hanya simpulkan aman kalau ada event dari modul itu yang menyatakan tidak rentan."
+            )
+        )
+    }
+
+    @Test
+    fun summarizeEventsKeepsOnlyModulePortAndLogs() {
+        val json = """
+        [
+          {
+            "module_name": "port_scan",
+            "port": 443,
+            "target": "example.com",
+            "event": "ASCII banner noise",
+            "json_event": {
+              "response": {
+                "conditions_results": {
+                  "log": "{'running_service': 'http', 'ssl_flag': False}"
+                }
+              }
+            }
+          }
+        ]
+        """.trimIndent()
+        val summary = AiPrompts.summarizeEvents(json)
+        assertTrue(summary, summary.contains("1. modul=port_scan port=443 target=example.com"))
+        assertTrue(summary, summary.contains("log:") && summary.contains("ssl_flag"))
+        assertFalse(summary.contains("ASCII banner noise"))
+    }
+
+    @Test
+    fun summarizeEventsHandlesEmptyAndTruncatedJson() {
+        assertEquals("0 event (tidak ada temuan).", AiPrompts.summarizeEvents("[]"))
+        val truncated = "[" + "{\"module_name\": \"clickjacking_vuln\", \"port\": 443, \"target\": \"example.com\"" 
+        val summary = AiPrompts.summarizeEvents(truncated)
+        assertTrue(summary, summary.contains("modul=clickjacking_vuln") && summary.contains("port=443"))
+    }
 }

@@ -2,6 +2,8 @@ package com.nettacker.android.net
 
 import android.content.Context
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -110,24 +112,144 @@ $manual
 """.trimIndent()
     }
 
-    /** Prompt untuk menjelaskan hasil scan (JSON max 8000 karakter). */
-    fun explainPrompt(language: String, command: String, jsonText: String, events: Int): String {
+    /** System prompt khusus penjelasan hasil scan: aturan kesimpulan yang ketat. */
+    fun explainSystemPrompt(language: String): String {
+        val langLine = if (language == "en") "Respond in English." else "Jawab dalam bahasa Indonesia."
+        return """
+You are a security analyst explaining an OWASP Nettacker scan result to the user.
+$langLine
+
+Rules:
+- Use ONLY the event summary provided. Never invent events or assume a check succeeded when it produced no event.
+- Kalau tidak ada event dari modul yang diminta, jangan menyimpulkan target aman. Katakan modul itu tidak menghasilkan hasil, pemeriksaannya kemungkinan tidak berjalan, dan hasilnya tidak diketahui. Sebutkan buktinya kalau ada, misalnya respons 400 atau ssl_flag false. Hanya simpulkan aman kalau ada event dari modul itu yang menyatakan tidak rentan.
+- Keep the answer concise, plain text, no markdown tables.
+""".trimIndent()
+    }
+
+    /** Prompt untuk menjelaskan hasil scan (memakai ringkasan event, bukan log mentah). */
+    fun explainPrompt(language: String, command: String, summaryText: String, events: Int): String {
         val langLine = if (language == "en") "Respond in English." else "Jawab dalam bahasa Indonesia."
         return """
 $langLine
-You are a security analyst explaining an OWASP Nettacker scan result to the user.
 Command that was run: $command
 Number of result events: $events
-Result JSON (possibly truncated to 8000 characters):
-$jsonText
+Event summary (already compacted, not raw logs):
+$summaryText
 
 Explain concisely:
-1. What was found (port/service/vulnerability), if anything.
+1. What was found (module/port/vulnerability), if anything.
 2. How serious it is.
 3. Concrete remediation advice.
-If the JSON is empty or contains only port_scan service discovery events, say so clearly and mention that the requested modules produced no findings.
+If there is no event from a requested module, say the module produced no result, the check likely did not run, and the result is unknown. Do not conclude the target is safe.
 Keep it under 250 words, plain text, no markdown tables.
 """.trimIndent()
+    }
+
+    /**
+     * Ringkas laporan JSON Nettacker menjadi baris-baris pendek per event
+     * (modul, port, logs) supaya AI tidak menerima log mentah utuh.
+     */
+    fun summarizeEvents(jsonText: String, maxChars: Int = 4000): String {
+        val cleaned = stripFences(jsonText.trim())
+        val start = cleaned.indexOf('[')
+        val end = cleaned.lastIndexOf(']')
+        if (start >= 0 && end > start) {
+            try {
+                val arr = json.parseToJsonElement(cleaned.substring(start, end + 1)) as? JsonArray
+                if (arr != null) {
+                    val lines = mutableListOf<String>()
+                    if (arr.isEmpty()) lines.add("0 event (tidak ada temuan).")
+                    arr.forEachIndexed { idx, el ->
+                        val obj = el as? JsonObject ?: return@forEachIndexed
+                        val module = obj.str("module_name") ?: "?"
+                        val port = obj["port"]?.let { el2 ->
+                            if (el2 is JsonNull) "-" else el2.toString().trim('"')
+                        } ?: "-"
+                        val target = obj.str("target") ?: "?"
+                        lines.add("${idx + 1}. modul=$module port=$port target=$target")
+                        val logs = mutableListOf<String>()
+                        collectLogs(obj["json_event"] ?: obj, logs)
+                        val uniq = logs.map { shorten(it, 500) }
+                            .filter { it.isNotEmpty() }
+                            .distinct()
+                        if (uniq.isEmpty()) {
+                            lines.add("   log: Detected")
+                        } else {
+                            uniq.forEach { item ->
+                                val wrapped = wrapText(item, 100)
+                                lines.add("   log: " + wrapped.firstOrNull().orEmpty())
+                                wrapped.drop(1).forEach { lines.add("        $it") }
+                            }
+                        }
+                    }
+                    return truncateSummary(lines.joinToString("\n"), maxChars)
+                }
+            } catch (_: Throwable) {
+                // Lanjut ke fallback di bawah (mis. JSON riwayat terpotong).
+            }
+        }
+        // Fallback untuk JSON terpotong: ambil module_name/port seadanya.
+        val mods = Regex("\"module_name\"\\s*:\\s*\"([^\"]+)\"").findAll(cleaned)
+            .map { it.groupValues[1] }.toList()
+        val ports = Regex("\"port\"\\s*:\\s*(\\d+|\"\\d+\")").findAll(cleaned)
+            .map { it.groupValues[1].trim('"') }.toList()
+        if (mods.isEmpty()) return cleaned.take(maxChars)
+        val fallback = mods.mapIndexed { i, m ->
+            "${i + 1}. modul=$m port=${ports.getOrNull(i) ?: "-"}"
+        }
+        return truncateSummary(fallback.joinToString("\n"), maxChars)
+    }
+
+    private fun JsonObject.str(key: String): String? =
+        (this[key] as? JsonPrimitive)?.contentOrNull
+
+    private fun collectLogs(el: JsonElement?, out: MutableList<String>) {
+        when (el) {
+            is JsonObject -> el.forEach { (key, value) ->
+                if (key == "log") {
+                    val text = when (value) {
+                        is JsonPrimitive -> value.contentOrNull ?: ""
+                        else -> value.toString()
+                    }
+                    if (text.isNotBlank()) out.add(text)
+                } else {
+                    collectLogs(value, out)
+                }
+            }
+            is JsonArray -> el.forEach { collectLogs(it, out) }
+            else -> Unit
+        }
+    }
+
+    private fun shorten(text: String, limit: Int): String {
+        val clean = text.replace(Regex("\\s+"), " ").trim()
+        return if (clean.length <= limit) clean else clean.take(limit - 3) + "..."
+    }
+
+    private fun wrapText(text: String, width: Int): List<String> {
+        val clean = text.replace(Regex("\\s+"), " ").trim()
+        if (clean.isEmpty()) return listOf("")
+        val out = mutableListOf<String>()
+        var cur = StringBuilder()
+        clean.split(' ').forEach { word ->
+            if (cur.isEmpty()) {
+                cur.append(word)
+            } else if (cur.length + 1 + word.length <= width) {
+                cur.append(' ').append(word)
+            } else {
+                out.add(cur.toString())
+                cur = StringBuilder(word)
+            }
+        }
+        if (cur.isNotEmpty()) out.add(cur.toString())
+        return out
+    }
+
+    private fun truncateSummary(text: String, maxChars: Int): String {
+        if (text.length <= maxChars) return text
+        val cut = text.take(maxChars)
+        val trimmed = if (cut.contains('\n')) cut.substringBeforeLast('\n') else cut
+        return trimmed + "\n... (ringkasan dipotong)"
     }
 
     /** Prompt lanjutan di chat yang sama. */

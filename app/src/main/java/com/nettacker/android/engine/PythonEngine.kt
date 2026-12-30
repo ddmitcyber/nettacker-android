@@ -126,4 +126,16 @@ object PythonEngine {
                 text to events
             }.getOrDefault("[]" to 0)
         }
+
+    /** Ringkasan event (modul, port, logs) untuk dikirim ke AI, tanpa log mentah. */
+    suspend fun summarizeReport(outPath: String, maxChars: Int = 4000): Pair<String, Int> =
+        withContext(Dispatchers.IO) {
+            runCatching {
+                val r = bridge.callAttr("summarize_report", outPath, maxChars.toLong())
+                val map: Map<PyObject, PyObject> = r.asMap()
+                val text = map[PyObject.fromJava("text")]?.toString() ?: ""
+                val events = map[PyObject.fromJava("events")]?.toInt() ?: 0
+                text to events
+            }.getOrDefault("" to 0)
+        }
 }
