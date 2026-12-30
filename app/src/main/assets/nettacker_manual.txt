@@ -37,8 +37,7 @@ Perintah selalu diawali 'nettacker'. Contoh: nettacker -i contoh.com -m port_sca
 - Modul -m dan -x harus ada di daftar modul di bawah (atau wildcard *_vuln, *_brute, *_scan).
 
 == PROFIL (--profile) ==
-Profile adalah alias sekumpulan modul. Profile yang berguna:
-vuln, http, scan, brute, backup, cve, cisa_kev, low_severity, medium_severity, high_severity, critical_severity, wordpress, drupal, joomla, apache, ssl, xss, sqli, rce, lfi, ssrf, open_redirect, waf, web, csp, graphql, msexchange, confluence, citrix, jenkins, log4j, backup
+Profile yang tersedia (--profile <nama>): accela, adobe, aiohttp, all, apache, apache_ofbiz, apache_struts, atlassian, aviatrix, backup, brute, brute_force, cisa_kev, cisco, citrix, cloudron, coldfusion, confluence, critical_severity, crushftp, csp, cve, cve2019, cve2020, cve2021, cve2023, cve2024, cve2025, cve2026, cyberoam, drupal, exponent_cms, exposure, f5, forgerock_am, ftp, galera, geoserver, globalprotect, grafana, graphql, gurock, gurock_testrail, high_severity, hoteldruid, http, hyperflex, info, info_severity, ivanti, ivanti_connect_secure, ivanti_epmm, ivanti_ics, jenkins, jetbrains, joomla, justwriting, langflow, lfi, log4j, low_severity, majordomo, maxsite, mcp, medium_severity, memos, metabase, meteobridge, moveit, msexchange, netgenie, nextjs, nexus, nginx_ui, novnc, omigod, openam, open_redirect, paloalto, paloalto_globalprotect, paloalto_panos, panos, path_traversal, payara, phpfastcache, placeos, pop3, prestashop, qsan, rce, react2shell, reactjs, redux, reverse_lookup, router, scan, siyuan, smartermail, smartertools, smb, smtp, sonicwall, sqli, ssh, ssl, ssrf, takeover, teamcity, telnet, tieline, tjws, unauth, unauthenticated, vbulletin, vite, vuln, vulnerability, waf, wappalyzer, web, whatweb, wordpress, wp_plugin, wp_theme, wp_timethumbs, xss, zoho
 
 == MODUL (nama : deskripsi singkat) ==
 accela_cve_2021_34370_vuln : Accela Civic Platform Cross-Site-Scripting and Open Redirect <= 21.1

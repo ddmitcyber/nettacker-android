@@ -239,9 +239,6 @@ object CommandValidator {
             return "Modul raw socket '$m' tidak diizinkan di aplikasi ini."
         }
         if (m == "*_vuln" || m == "*_brute") return null
-        if (m == "*_scan" || m == "all") {
-            return "Wildcard '$m' tidak diizinkan; gunakan daftar modul atau *_vuln / *_brute."
-        }
         if (m.contains("*")) {
             return "Wildcard '$m' tidak diizinkan untuk $flag (hanya *_vuln dan *_brute)."
         }

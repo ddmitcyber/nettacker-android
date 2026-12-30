@@ -18,22 +18,23 @@ lewat **Chaquopy** (Python 3.11). Semua fitur berjalan lokal di perangkat, arm64
 | Versi di aplikasi | Chaquopy `pip install nettacker==0.4.1`, About screen menampilkan `0.4.1` |
 | APK debug | `app/build/outputs/apk/debug/app-debug.apk` — **±61,1 MB** (64.096.215 byte) |
 | Modul YAML di dalam APK | **158 file YAML** di `assets/chaquopy/requirements-common.imy`: **134 modul** (`nettacker/modules/**.yaml`) + 24 file locale (`nettacker/locale/*.yaml`) |
-| Manual di assets | `app/src/main/assets/nettacker_manual.txt` (14.404 byte) — dibuat dari output asli `--help` & `--show-all-modules` |
-| Modul yang dikenal aplikasi | **134 modul** (sama dengan jumlah YAML modul di paket pip) |
+| Manual di assets | `app/src/main/assets/nettacker_manual.txt` (±15,4 KB) — dibuat dari output asli `--help`, `--show-all-modules` & `--show-all-profiles` (flag list, 127 profile, 134 modul) |
+| Modul yang dikenal aplikasi | **134 modul** (sama dengan jumlah YAML modul di paket pip; `icmp_scan` dikenal tapi ditolak/di-hide di UI) |
 
 Bukti desktop (dijalankan di workspace yang sama):
 
 ```
-$ .venv/bin/nettacker -i 127.0.0.1 -m port_scan -g 8080 -t 10 -T 3 -o docs/nettacker/proof/result6.json
-[+] report saved in .../result6.json
-[+] ScanID: qgcuzczbvopppqvnsjlpuolyqgtihedc done!
+$ .venv/bin/nettacker -i 127.0.0.1 -m port_scan -g 8080 -t 10 -T 3 -o docs/nettacker/proof/result_final.json
+[+] report saved in docs/nettacker/proof/result_final.json and database
+[+] ScanID: swqmwivfdywxscvjsttkshtxmuqglitx done!
 ```
 
-Snippet `docs/nettacker/proof/result6.json` (1 event):
+Snippet `docs/nettacker/proof/result_final.json` (1 event):
 
 ```json
-[{"scan_id": "qgcuzczbvopppqvnsjlpuolyqgtihedc", "target": "127.0.0.1", "module_name": "port_scan",
-  "port": 8080, "event": "host: 127.0.0.1 method: tcp_connect_send_and_receive port: 8080 ...",
+[{"scan_id": "swqmwivfdywxscvjsttkshtxmuqglitx", "target": "127.0.0.1", "module_name": "port_scan",
+  "port": 8080, "date": "2026-12-30 17:40:50.656403",
+  "event": "host: 127.0.0.1 method: tcp_connect_send_and_receive port: 8080 timeout: 3 ...",
   "json_event": {"timeout": 3, "host": "127.0.0.1", "port": 8080, ...}}]
 ```
 
@@ -79,6 +80,9 @@ python3 -m venv .venv
   (brute, scan, vuln) + 24 locale. Tidak perlu menyalin dari `nettacker-src` ke assets.
 - `docs/nettacker/nettacker_manual.txt` → disalin ke `app/src/main/assets/nettacker_manual.txt`
   dan dikirim sebagai system prompt setiap request AI.
+- Modul unik: `hoteldruid_cve_2021-37833_vuln` (nama file memakai tanda hubung, tetap dimuat Nettacker).
+- `--show-all-modules` melaporkan "135 modules loaded" tetapi 134 YAML modul yang benar-benar ada
+  (134 = jumlah `nettacker/modules/**/*.yaml`).
 
 ### 2.2 Dependency Python & risiko native (Chaquopy)
 
