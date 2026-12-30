@@ -3,6 +3,12 @@
 Aplikasi Android (Kotlin + Jetpack Compose Material 3) yang membungkus **OWASP Nettacker** asli
 lewat **Chaquopy** (Python 3.11). Semua fitur berjalan lokal di perangkat, arm64-v8a saja.
 
+## Download APK
+
+[**app-debug.apk (v1.0.0, ±61 MB)**](https://github.com/ddmitcyber/nettacker-android/releases/download/v1.0.0/app-debug.apk) — arm64-v8a, minSdk 26.
+Halaman rilis: https://github.com/ddmitcyber/nettacker-android/releases/tag/v1.0.0
+SHA-256: `d25c323dbe5848d1466921b1e17f8dfd7fd8bb1c0f711e730557e3ec95c9180f`
+
 > ⚠️ **Hanya untuk pengujian keamanan yang sah.** Scan hanya boleh dijalankan ke target milik
 > sendiri atau target yang Anda punya izin tertulis. Aplikasi menampilkan dialog peringatan
 > sebelum scan pertama (tombol "Saya mengerti").
