@@ -207,8 +207,8 @@ app/src/main/
 └── java/com/nettacker/android/
     ├── MainActivity.kt                  # single Activity, Splash → Scaffold 4 tab
     ├── engine/PythonEngine.kt           # panggil bridge via Chaquopy (Dispatchers.IO)
-    ├── security/CommandValidator.kt     # validasi perintah (Kotlin, wajib)
-    ├── ai/AiClient.kt, AiService.kt     # OkHttp → OpenAI-compatible /chat/completions
+    ├── engine/CommandValidator.kt       # validasi perintah (Kotlin, wajib)
+    ├── net/AiClient.kt, AiPrompts.kt    # OkHttp → OpenAI-compatible /chat/completions
     ├── data/                            # Room (ScanRecord, CommandRecord), SettingsStore (EncryptedSharedPreferences)
     ├── ui/AppViewModel.kt               # state, coroutine scan & AI
     ├── ui/components/Terminal.kt        # kartu perintah + log terminal
@@ -309,3 +309,4 @@ Modul **tidak** ditawarkan: `icmp_scan` (raw socket, butuh izin/root).
 
 - OWASP Nettacker — Apache License 2.0, https://github.com/OWASP/Nettacker
 - Aplikasi ini bukan bagian resmi OWASP; "Nettacker Android" hanya pembungkus untuk Android.
+- Kode aplikasi ini dilisensikan di bawah Apache License 2.0 — lihat file [`LICENSE`](LICENSE) dan [`NOTICE`](NOTICE).

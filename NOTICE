@@ -1,0 +1,8 @@
+Nettacker Android
+Copyright 2026 ddmitcyber
+
+This product bundles OWASP Nettacker 0.4.1 (https://github.com/OWASP/Nettacker),
+licensed under the Apache License, Version 2.0.
+
+It also bundles third-party Python packages listed in requirements-chaquopy.txt,
+each under its own license. See the respective package metadata for details.
