@@ -26,8 +26,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nettacker.android.ui.theme.MatrixGreen
@@ -73,30 +76,54 @@ fun TerminalCard(
             modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            TermButton(
-                label = if (running) "Berjalan…" else "Jalankan",
-                icon = { Icon(Icons.Default.PlayArrow, null, tint = if (running) TextSecondary else Color.Black, modifier = Modifier.size(18.dp)) },
-                enabled = !running && command.isNotBlank(),
-                onClick = onRun
+            TerminalActions(
+                command = command,
+                running = running,
+                onRun = onRun,
+                onCopy = onCopy,
+                onStop = onStop
             )
+        }
+    }
+}
+
+/** Baris tombol Jalankan / Salin / Stop sejajar, dipakai kartu terminal dan tab AI. */
+@Composable
+fun TerminalActions(
+    command: String,
+    running: Boolean,
+    onRun: () -> Unit,
+    onCopy: () -> Unit,
+    onStop: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier = modifier,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        TermButton(
+            label = if (running) "Berjalan…" else "Jalankan",
+            icon = { Icon(Icons.Default.PlayArrow, null, tint = if (running) TextSecondary else Color.Black, modifier = Modifier.size(18.dp)) },
+            enabled = !running && command.isNotBlank(),
+            onClick = onRun
+        )
+        Spacer(Modifier.width(8.dp))
+        TermButton(
+            label = "Salin",
+            icon = { Icon(Icons.Default.ContentCopy, null, tint = MatrixGreen, modifier = Modifier.size(16.dp)) },
+            enabled = command.isNotBlank(),
+            outlined = true,
+            onClick = onCopy
+        )
+        if (running) {
             Spacer(Modifier.width(8.dp))
             TermButton(
-                label = "Salin",
-                icon = { Icon(Icons.Default.ContentCopy, null, tint = MatrixGreen, modifier = Modifier.size(16.dp)) },
-                enabled = command.isNotBlank(),
-                outlined = true,
-                onClick = onCopy
+                label = "Stop",
+                icon = { Icon(Icons.Default.Stop, null, tint = Color.Black, modifier = Modifier.size(16.dp)) },
+                enabled = true,
+                danger = true,
+                onClick = onStop
             )
-            if (running) {
-                Spacer(Modifier.width(8.dp))
-                TermButton(
-                    label = "Stop",
-                    icon = { Icon(Icons.Default.Stop, null, tint = Color.Black, modifier = Modifier.size(16.dp)) },
-                    enabled = true,
-                    danger = true,
-                    onClick = onStop
-                )
-            }
         }
     }
 }
@@ -201,6 +228,43 @@ fun LogHeaderRow(
                 Text("Simpan .txt", color = MatrixGreen, fontSize = 10.sp, fontWeight = FontWeight.SemiBold)
             }
         }
+    }
+}
+
+/** Terminal log tanpa scroll bersarang: seluruh baris ditampilkan, tinggi mengikuti isi. */
+@Composable
+fun TerminalLogFull(
+    lines: List<String>,
+    modifier: Modifier = Modifier
+) {
+    val text = androidx.compose.runtime.remember(lines) {
+        buildAnnotatedString {
+            lines.forEachIndexed { idx, line ->
+                if (idx > 0) append("\n")
+                val color = when {
+                    line.contains("[X]") || line.startsWith("[error]") -> Color(0xFFFF8A80)
+                    line.startsWith("$ ") -> MatrixGreen
+                    line.startsWith("[trace]") -> TextSecondary
+                    else -> Color(0xFF7CF89A)
+                }
+                withStyle(SpanStyle(color = color)) { append(line) }
+            }
+        }
+    }
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(8.dp))
+            .background(Color.Black)
+            .border(1.dp, TerminalBorder, RoundedCornerShape(8.dp))
+            .padding(8.dp)
+    ) {
+        Text(
+            text = text,
+            fontFamily = FontFamily.Monospace,
+            fontSize = 11.sp,
+            lineHeight = 15.sp
+        )
     }
 }
 

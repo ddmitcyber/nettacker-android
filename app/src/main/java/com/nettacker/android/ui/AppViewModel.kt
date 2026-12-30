@@ -46,7 +46,9 @@ data class ScanUiState(
     val command: String = "",
     val resultSummary: String? = null,
     val error: String? = null,
-    val events: Int = 0
+    val events: Int = 0,
+    val resultJson: String = "",
+    val recordId: Long? = null
 )
 
 data class EngineState(
@@ -403,7 +405,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             }
 
             val (jsonText, events) = PythonEngine.readReport(outFile.absolutePath, 8000)
-            _scan.update { it.copy(events = events, resultSummary = "$events temuan • ${jsonText.length} karakter JSON") }
+            _scan.update { it.copy(events = events, resultSummary = "$events temuan • ${jsonText.length} karakter JSON", resultJson = jsonText, recordId = recordId) }
 
             db.scanDao().updateResult(recordId, "", jsonText, events, "done", null)
 
