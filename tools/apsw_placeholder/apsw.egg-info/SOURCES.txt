@@ -1,5 +1,0 @@
-setup.py
-apsw.egg-info/PKG-INFO
-apsw.egg-info/SOURCES.txt
-apsw.egg-info/dependency_links.txt
-apsw.egg-info/top_level.txt

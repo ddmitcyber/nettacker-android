@@ -55,39 +55,63 @@ android {
     }
 }
 
+// ---------------------------------------------------------------------------
+// Python / Chaquopy
+// ---------------------------------------------------------------------------
+
+// Deteksi otomatis interpreter Python 3.11 untuk build (tanpa path absolut).
+// Urutan: env BUILD_PYTHON -> .venv lokal di root proyek -> .venv di folder app ->
+// python3.11 di PATH -> python3 di PATH.
+val detectedBuildPython: String = run {
+    val env = System.getenv("BUILD_PYTHON")?.takeIf { it.isNotBlank() }
+    if (env != null) return@run env
+    val candidates = listOf(
+        rootProject.file(".venv/bin/python"),
+        rootProject.file(".venv/bin/python3"),
+        rootProject.file("app/.venv/bin/python"),
+        rootProject.file("venv/bin/python")
+    )
+    candidates.firstOrNull { it.exists() }?.absolutePath ?: "python3.11"
+}
+
+// Folder wheel lokal, relatif terhadap root proyek (bukan path absolut).
+val wheelsDir = rootProject.layout.projectDirectory.dir("tools/wheels")
+
+/** Referensi PEP 508 ke wheel lokal: "nama @ file:///.../tools/wheels/<file>". */
+fun localWheel(name: String, fileName: String): String {
+    val f = wheelsDir.file(fileName).asFile
+    require(f.exists()) { "Wheel lokal tidak ditemukan: ${f.absolutePath}" }
+    return "$name @ ${f.toURI()}"
+}
+
 chaquopy {
     defaultConfig {
         version = "3.11"
-        buildPython = listOf("/workspace/.venv/bin/python")
+        buildPython = listOf(detectedBuildPython)
         pip {
-            // --- Wheel lokal (lihat tools/wheels + README "Catatan dependency") ---
-            // Chaquopy memakai `pip install --only-binary :all:` pada platform android,
-            // sehingga beberapa paket yang tidak punya wheel Android harus dibantu:
-            //  * apsw, uvloop, ipaddr: metadata-only placeholder (tidak ada wheel Android /
-            //    hanya sdist). Nettacker menangani ImportError apsw (fallback SQLAlchemy,
-            //    use_apsw_for_sqlite=False di bridge) dan memakai shim uvloop.py di
-            //    app/src/main/python; ipaddr tidak pernah diimpor.
-            //  * impacket 0.11.0: hanya sdist di PyPI; wheel pure-python dibangun dari
-            //    sdist resmi (dependensi metadata tidak diubah).
-            //  * paramiko 3.5.1: metadata bcrypt>=3.2 dilonggarkan ke >=3.1.7 karena
-            //    Chaquopy hanya punya bcrypt 3.1.7 untuk cp311 (API bcrypt.kdf sama).
-            //  * nettacker 0.4.1: metadata pyopenssl<24 dilonggarkan ke <25 karena
-            //    Chaquopy hanya punya cryptography 42.0.8 (pyOpenSSL 23.x minta <42).
-            //    Kode Nettacker 100% sama dengan wheel PyPI resmi; hanya baris
-            //    Requires-Dist di METADATA yang berubah.
-            install("apsw @ file:///workspace/tools/wheels/apsw-3.50.0.0-py3-none-any.whl")
-            install("ipaddr @ file:///workspace/tools/wheels/ipaddr-2.2.0-py3-none-any.whl")
-            install("uvloop @ file:///workspace/tools/wheels/uvloop-0.21.0-py3-none-any.whl")
-            install("impacket @ file:///workspace/tools/wheels/impacket-0.11.0-py3-none-any.whl")
-            install("paramiko @ file:///workspace/tools/wheels/paramiko-3.5.1-py3-none-any.whl")
-            install("nettacker @ file:///workspace/tools/wheels/nettacker-0.4.1-py3-none-any.whl")
-            //  * ldapdomaindump 0.10.0: wheel-nya berisi direktori `.data/scripts` yang
-            //    dihapus pip saat --target tetapi masih dicoba dipindah Chaquopy
-            //    (FileNotFoundError di pip_install.move_pure). Wheel dibangun ulang
-            //    tanpa entri .data (kode sama).
-            install("ldapdomaindump @ file:///workspace/tools/wheels/ldapdomaindump-0.10.0-py3-none-any.whl")
+            // --no-deps: pip TIDAK me-resolve dependency sama sekali. Semua paket
+            // yang masuk APK adalah daftar pin di bawah (lihat requirements-chaquopy.txt).
+            // Ini mencegah paket "mengambang" (versi terbaru ikut tertarik) dan
+            // mencegah backport lama `asyncio`/`argparse` dari PyPI menimpa stdlib
+            // Python 3.11 (penyebab SyntaxError base_events.py line 296).
+            options("--no-deps")
 
-            // --- Pin dependency native agar memakai wheel Chaquopy (cp311 arm64) ---
+            // --- wheel lokal dari tools/wheels (path relatif terhadap root proyek) ---
+            //  * impacket 0.11.0: hanya sdist di PyPI; wheel pure-python dibangun dari
+            //    sdist resmi (kode & metadata tidak diubah).
+            //  * paramiko 3.5.1: wheel dari sdist resmi, batas metadata bcrypt>=3.2
+            //    dilonggarkan ke >=3.1.7 (Chaquopy hanya punya bcrypt 3.1.7 untuk cp311;
+            //    API bcrypt.kdf yang dipakai identik).
+            //  * nettacker 0.4.1: kode 100% sama dengan wheel PyPI resmi; hanya baris
+            //    Requires-Dist pyopenssl<24 dilonggarkan ke <25 di METADATA.
+            //  * ldapdomaindump 0.10.0: wheel resmi tanpa entri `.data/` (Chaquopy gagal
+            //    memindahkan .data/scripts yang sudah dihapus pip saat --target).
+            install(localWheel("impacket", "impacket-0.11.0-py3-none-any.whl"))
+            install(localWheel("paramiko", "paramiko-3.5.1-py3-none-any.whl"))
+            install(localWheel("ldapdomaindump", "ldapdomaindump-0.10.0-py3-none-any.whl"))
+            install(localWheel("nettacker", "nettacker-0.4.1-py3-none-any.whl"))
+
+            // --- pin dependency native (wheel Chaquopy cp311 arm64) ---
             install("cryptography==42.0.8")
             install("cffi==1.17.1")
             install("pycryptodomex==3.21.0")
@@ -96,6 +120,46 @@ chaquopy {
             install("bcrypt==3.1.7")
             install("PyNaCl==1.5.0")
             install("pyOpenSSL==24.3.0")
+
+            // --- pin semua dependency turunan Nettacker 0.4.1 (lihat requirements-chaquopy.txt) ---
+            install("SQLAlchemy==2.0.36")
+            install("Flask==3.1.3")
+            install("Jinja2==3.1.6")
+            install("MarkupSafe==3.0.3")
+            install("Werkzeug==3.1.9")
+            install("blinker==1.9.0")
+            install("click==8.5.1")
+            install("itsdangerous==2.2.0")
+            install("aiohappyeyeballs==2.7.1")
+            install("aiosignal==1.4.0")
+            install("attrs==26.1.0")
+            install("frozenlist==1.8.0")
+            install("multidict==6.9.1")
+            install("propcache==0.5.4")
+            install("yarl==1.25.1")
+            install("certifi==2026.11.20")
+            install("charset-normalizer==3.5.3")
+            install("idna==3.22")
+            install("requests==2.34.2")
+            install("urllib3==2.8.1")
+            install("PySocks==1.7.1")
+            install("six==1.17.0")
+            install("dill==0.4.1")
+            install("multiprocess==0.70.19")
+            install("dnspython==2.9.2")
+            install("py3dns==4.0.2")
+            install("pyasn1==0.6.5")
+            install("dsinternals==1.2.5")
+            install("ldap3==2.9.1")
+            install("netaddr==0.9.0")
+            install("pycparser==3.12")
+            install("PyMySQL==1.2.4")
+            install("texttable==1.7.8")
+            install("future==1.0.0")
+            install("typing_extensions==4.16.0")
+            install("zipp==3.23.1")
+            install("chaquopy-libffi==3.3")
+            install("chaquopy-libyaml==0.2.5")
         }
         // File data (YAML modul, locale, payload, web static) di dalam paket nettacker
         // harus bisa dibaca lewat open() di Android -> paksa ekstraksi ke filesystem.

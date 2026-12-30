@@ -1,0 +1,83 @@
+# requirements-chaquopy.txt
+# ---------------------------------------------------------------------------
+# Daftar pin FINAL paket Python yang dibundel ke APK Nettacker Android.
+# Tidak ada paket mengambang: semua memakai ==, wheel lokal memakai file:.
+#
+# Dipakai oleh:
+#   1. app/build.gradle.kts  -> chaquopy { defaultConfig { pip { ... } } }
+#      (dengan options("--no-deps"), jadi daftar ini adalah SATU-SATUNYA
+#       sumber paket yang masuk ke APK)
+#   2. Verifikasi di venv Python 3.11:
+#        pip install --no-deps -r requirements-chaquopy.txt
+#
+# Catatan penting (root cause error runtime "SyntaxError: invalid syntax
+# (base_events.py, line 296)"):
+#   Paket PyPI `asyncio 3.4.3` dan `argparse 1.4.0` adalah backport lama yang
+#   ikut tertarik sebagai dependency Nettacker. Keduanya menimpa (shadow)
+#   modul stdlib Python 3.11: asyncio/base_events.py baris 296 berisi
+#   `tasks.async(...)` -> `async` sudah jadi keyword sejak Python 3.7, jadi
+#   SyntaxError setiap kali `import asyncio` (mis. lewat SQLAlchemy).
+#   Solusinya BUKAN menambal .py, melainkan TIDAK menginstal kedua backport
+#   itu: Python 3.11 sudah punya asyncio & argparse di stdlib
+#   (terbukti ada di assets/chaquopy/stdlib-common.imy + _asyncio.so).
+#
+# Paket placeholder metadata-only (apsw, uvloop, ipaddr) juga tidak dipakai
+# lagi: dengan --no-deps pip tidak perlu "dipuaskan" oleh wheel palsu.
+#   - apsw   : `try: import apsw except ImportError` di nettacker/database/db.py
+#   - uvloop : diganti shim app/src/main/python/uvloop.py
+#   - ipaddr : tidak pernah di-import Nettacker (pakai netaddr)
+# ---------------------------------------------------------------------------
+
+# --- wheel lokal dari tools/wheels (path relatif terhadap root proyek) ---
+impacket @ file:tools/wheels/impacket-0.11.0-py3-none-any.whl
+paramiko @ file:tools/wheels/paramiko-3.5.1-py3-none-any.whl
+ldapdomaindump @ file:tools/wheels/ldapdomaindump-0.10.0-py3-none-any.whl
+nettacker @ file:tools/wheels/nettacker-0.4.1-py3-none-any.whl
+
+# --- pin PyPI / index Chaquopy (cp311, arm64-v8a) ---
+aiohappyeyeballs==2.7.1
+aiohttp==3.10.10
+aiosignal==1.4.0
+attrs==26.1.0
+bcrypt==3.1.7
+blinker==1.9.0
+certifi==2026.11.20
+cffi==1.17.1
+chaquopy-libffi==3.3
+chaquopy-libyaml==0.2.5
+charset-normalizer==3.5.3
+click==8.5.1
+cryptography==42.0.8
+dill==0.4.1
+dnspython==2.9.2
+dsinternals==1.2.5
+Flask==3.1.3
+frozenlist==1.8.0
+future==1.0.0
+idna==3.22
+itsdangerous==2.2.0
+Jinja2==3.1.6
+ldap3==2.9.1
+MarkupSafe==3.0.3
+multidict==6.9.1
+multiprocess==0.70.19
+netaddr==0.9.0
+propcache==0.5.4
+py3dns==4.0.2
+pyasn1==0.6.5
+pycparser==3.12
+pycryptodomex==3.21.0
+PyMySQL==1.2.4
+PyNaCl==1.5.0
+pyOpenSSL==24.3.0
+PySocks==1.7.1
+PyYAML==6.0.3
+requests==2.34.2
+six==1.17.0
+SQLAlchemy==2.0.36
+texttable==1.7.8
+typing_extensions==4.16.0
+urllib3==2.8.1
+Werkzeug==3.1.9
+yarl==1.25.1
+zipp==3.23.1

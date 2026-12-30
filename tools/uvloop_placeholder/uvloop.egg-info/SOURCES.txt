@@ -1,5 +1,0 @@
-setup.py
-uvloop.egg-info/PKG-INFO
-uvloop.egg-info/SOURCES.txt
-uvloop.egg-info/dependency_links.txt
-uvloop.egg-info/top_level.txt
