@@ -86,8 +86,16 @@ def configure(home_dir, extract_root=None):
     (data / "results").mkdir(parents=True, exist_ok=True)
     (data / "tmp").mkdir(parents=True, exist_ok=True)
 
+    # On Android the process working directory is "/" (not writable).
+    # Nettacker computes CWD = Path.cwd() at import time, so chdir *before*
+    # importing nettacker.config makes every default path land in app storage.
+    try:
+        os.chdir(str(home))
+    except OSError:
+        pass
+
     import nettacker.config as nconfig
-    from nettacker.config import Config, PathConfig
+    from nettacker.config import Config, DbConfig, DefaultSettings, PathConfig
 
     # Data package lives inside the extracted Python package directory.
     pkg = Path(nconfig.__file__).parent
@@ -110,16 +118,31 @@ def configure(home_dir, extract_root=None):
     PathConfig.module_protocols_dir = pkg / "core" / "lib"
     PathConfig.user_agents_file = pkg / "lib" / "payloads" / "User-Agents" / "web_browsers_user_agents.txt"
 
+    # Nettacker reads db settings through Config.db.as_dict(), which is a
+    # classmethod that returns *class* attributes (DbConfig.name, ...).
+    # Setting only Config.db.name (instance attribute) is ignored by
+    # db_inputs()/sqlite_create_tables(), so SQLAlchemy kept using the
+    # unwritable CWD default -> "sqlite3.OperationalError: unable to open
+    # database file". Set BOTH class and instance attributes.
+    db_file = str(PathConfig.new_database_file)
+    DbConfig.engine = "sqlite"
+    DbConfig.name = db_file
     Config.db.engine = "sqlite"
-    Config.db.name = str(PathConfig.new_database_file)
+    Config.db.name = db_file
+
     # apsw is not available on Android -> use SQLAlchemy's sqlite driver.
+    DefaultSettings.use_apsw_for_sqlite = False
     Config.settings.use_apsw_for_sqlite = False
     # Defaults that make scanning on a phone gentle.
+    DefaultSettings.thread_per_host = 10
+    DefaultSettings.parallel_module_scan = 1
     Config.settings.thread_per_host = 10
     Config.settings.parallel_module_scan = 1
 
     # Make sure a default report path exists in the app dir.
-    Config.settings.report_path_filename = str(data / "results" / "results_default.html")
+    report_default = str(data / "results" / "results_default.html")
+    DefaultSettings.report_path_filename = report_default
+    Config.settings.report_path_filename = report_default
 
     _state["configured"] = True
     _state["home"] = home

@@ -7,7 +7,7 @@ lewat **Chaquopy** (Python 3.11). Semua fitur berjalan lokal di perangkat, arm64
 
 [**app-debug.apk (v1.0.0, ±61 MB)**](https://github.com/ddmitcyber/nettacker-android/releases/download/v1.0.0/app-debug.apk) — arm64-v8a, minSdk 26.
 Halaman rilis: https://github.com/ddmitcyber/nettacker-android/releases/tag/v1.0.0
-SHA-256: `0285b8efa9cc8804c0f6c5393cd2d75ebc473a1f0f4a5f8e9cbf5060f425dc84`
+SHA-256: `4d5dfd1d332d023db97369b0fb44af6dc0c4f7da0ddee1befd72493d12fb2b40`
 
 > ⚠️ **Hanya untuk pengujian keamanan yang sah.** Scan hanya boleh dijalankan ke target milik
 > sendiri atau target yang Anda punya izin tertulis. Aplikasi menampilkan dialog peringatan
@@ -22,7 +22,7 @@ SHA-256: `0285b8efa9cc8804c0f6c5393cd2d75ebc473a1f0f4a5f8e9cbf5060f425dc84`
 | Nettacker sumber | `nettacker-src` = commit `295d2a4a5ce7a3257ab79aae916becb63a2ab779` (master, versi 0.4.2-dev) |
 | Nettacker terpasang (pip) | **0.4.1** (`nettacker==0.4.1`, release "QUIN") |
 | Versi di aplikasi | Chaquopy `pip install nettacker==0.4.1`, About screen menampilkan `0.4.1` |
-| APK debug | `app/build/outputs/apk/debug/app-debug.apk` — **±60,6 MB** (63.548.595 byte) |
+| APK debug | `app/build/outputs/apk/debug/app-debug.apk` — **±60,6 MB** (63.547.735 byte) |
 | Modul YAML di dalam APK | **158 file YAML** di `assets/chaquopy/requirements-common.imy`: **134 modul** (`nettacker/modules/**.yaml`) + 24 file locale (`nettacker/locale/*.yaml`) |
 | Manual di assets | `app/src/main/assets/nettacker_manual.txt` (±15,4 KB) — dibuat dari output asli `--help`, `--show-all-modules` & `--show-all-profiles` (flag list, 127 profile, 134 modul) |
 | Modul yang dikenal aplikasi | **134 modul** (sama dengan jumlah YAML modul di paket pip; `icmp_scan` dikenal tapi ditolak/di-hide di UI) |
@@ -281,12 +281,21 @@ Modul **tidak** ditawarkan: `icmp_scan` (raw socket, butuh izin/root).
 4. **paramiko 3.5.1 dengan bcrypt 3.1.7** — hanya `bcrypt.kdf` yang dipakai; parameter sama.
 5. **impacket 0.11.0** dibangun dari sdist (pure-python), bukan wheel resmi.
 6. **multiprocessing tidak dipakai** — scan berjalan di thread; `-t`/`-M` maks 10.
-7. `buildPython` di `app/build.gradle.kts` menunjuk path absolut `/workspace/.venv/bin/python`.
+7. `buildPython` di `app/build.gradle.kts` dideteksi otomatis (env `BUILD_PYTHON` → `.venv/bin/python`
+   di root proyek → `app/.venv/bin/python` → `venv/bin/python` → `python3.11` di PATH); wheel lokal
+   di `tools/wheels/` dirujuk relatif lewat `localWheel(...)`. Tidak ada path absolut.
 8. `local.properties` (sdk.dir) dan `nettacker-src/` tidak di-commit.
 9. APK debug belum di-minify; ukuran ±60,6 MB karena berisi Python 3.11 + seluruh dependency.
-10. Tidak ada emulator/perangkat di workspace ini, jadi verifikasi runtime di perangkat belum
-    dilakukan — verifikasi yang ada: `./gradlew assembleDebug` sukses, isi APK diperiksa,
-    dan jalur Nettacker desktop terbukti (bagian 1).
+10. **Database SQLite**: `Nettacker` membaca setting DB lewat `Config.db.as_dict()` (classmethod →
+    atribut *class* `DbConfig`), jadi bridge mengeset `DbConfig.name`/`DbConfig.engine` **dan**
+    `Config.db.*`, lalu `os.chdir()` ke `files/nettacker_home` sebelum `import nettacker.config`
+    (di Android `cwd` = `/` yang tidak bisa ditulis). DB berada di
+    `<filesDir>/nettacker_home/.nettacker/data/nettacker.db`. Tanpa ini SQLAlchemy memakai path
+    default `CWD/.nettacker/...` dan gagal dengan `sqlite3.OperationalError: unable to open database
+    file`.
+11. Tidak ada emulator di workspace ini; verifikasi yang ada: `./gradlew clean assembleDebug` sukses,
+    isi APK diperiksa, jalur Nettacker desktop + bridge terbukti (bagian 1 & 2.3), dan build sudah
+    diuji di perangkat Android (arm64-v8a).
 
 ---
 
