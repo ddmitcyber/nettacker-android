@@ -1,0 +1,1540 @@
+{
+ "accela_cve_2021_34370_vuln": {
+  "severity": "6",
+  "desc": "Accela Civic Platform Cross-Site-Scripting and Open Redirect <= 21.1",
+  "profiles": [
+   "vuln",
+   "http",
+   "medium_severity",
+   "cve2021",
+   "cve",
+   "accela",
+   "open_redirect"
+  ]
+ },
+ "admin_scan": {
+  "severity": "3",
+  "desc": "Admin Directory Finder",
+  "profiles": [
+   "scan",
+   "http",
+   "backup",
+   "low_severity"
+  ]
+ },
+ "adobe_aem_lastpatcheddate_scan": {
+  "severity": "3",
+  "desc": "Adobe Experience Manager (AEM) Last Patched Date Scan",
+  "profiles": [
+   "scan",
+   "http",
+   "adobe",
+   "low_severity"
+  ]
+ },
+ "adobe_coldfusion_cve_2023_26360_vuln": {
+  "severity": "9.8",
+  "desc": "CVE-2023-26360 - Unauthenticated deserialization of untrusted data vulnerability in Adobe ColdFusion 2021 Update 5 and earlier as well as ColdFusion 2018 Update 15 and earlier, in order to gain unauthenticated arbitrary file read and remote code execution.",
+  "profiles": [
+   "vuln",
+   "http",
+   "critical_severity",
+   "cve",
+   "cve2023",
+   "cisa_kev",
+   "adobe",
+   "coldfusion"
+  ]
+ },
+ "adobe_coldfusion_cve_2026_48282_vuln": {
+  "severity": "10.0",
+  "desc": "CVE-2026-48282 is a critical path traversal vulnerability (CVSS 10.0) in Adobe ColdFusion. It enables unauthenticated remote attackers to execute arbitrary code or read/write files by sending specially crafted HTTP requests to the Remote Development Services (RDS) endpoint. ColdFusion versions 2025.9, 2023.20 and earlier are affected.",
+  "profiles": [
+   "vuln",
+   "http",
+   "critical_severity",
+   "cve",
+   "cve2026",
+   "cisa_kev",
+   "adobe",
+   "coldfusion"
+  ]
+ },
+ "aiohttp_cve_2024_23334_vuln": {
+  "severity": "7.5",
+  "desc": "aiohttp Directory Traversal (CVE-2024-23334) allowing arbitrary file read in versions 1.0.5 < v < 3.9.2",
+  "profiles": [
+   "vuln",
+   "http",
+   "high_severity",
+   "cve",
+   "cve2024",
+   "aiohttp"
+  ]
+ },
+ "apache_cve_2021_41773_vuln": {
+  "severity": "9",
+  "desc": "A flaw was found in a change made to path normalization in Apache HTTP Server 2.4.49. An attacker could use a path traversal attack to map URLs to files outside the expected document root. If files outside of the document root are not protected by \"require all denied\" these requests can succeed. Additionally this flaw could leak the source of interpreted files like CGI scripts. This issue is known to be exploited in the wild. This issue only affects Apache 2.4.49 and not earlier versions.",
+  "profiles": [
+   "vuln",
+   "http",
+   "critical_severity",
+   "cve2021",
+   "cve",
+   "cisa_kev",
+   "apache",
+   "path_traversal",
+   "lfi"
+  ]
+ },
+ "apache_cve_2021_42013_vuln": {
+  "severity": "9",
+  "desc": "A flaw was found in a change made to path normalization in Apache HTTP Server 2.4.49. An attacker could use a path traversal attack to map URLs to files outside the expected document root. If files outside of the document root are not protected by \"require all denied\" these requests can succeed. Additionally this flaw could leak the source of interpreted files like CGI scripts. This issue is known to be exploited in the wild. This issue only affects Apache 2.4.49 and not earlier versions.",
+  "profiles": [
+   "vuln",
+   "http",
+   "critical_severity",
+   "cve2021",
+   "cve",
+   "cisa_kev",
+   "apache",
+   "path_traversal",
+   "lfi"
+  ]
+ },
+ "apache_ofbiz_cve_2024_38856_vuln": {
+  "severity": "9.8",
+  "desc": "CVE-2024-38856 Apache OFBiz Unauthenticated endpoint could allow execution of screen rendering code",
+  "profiles": [
+   "vuln",
+   "http",
+   "critical_severity",
+   "cve",
+   "cve2024",
+   "apache",
+   "apache_ofbiz",
+   "cisa_kev"
+  ]
+ },
+ "apache_struts_vuln": {
+  "severity": "3",
+  "desc": "",
+  "profiles": [
+   "vuln",
+   "http",
+   "low_severity",
+   "apache_struts"
+  ]
+ },
+ "aviatrix_cve_2021_40870_vuln": {
+  "severity": "9",
+  "desc": "Aviatrix Controller 6.x before 6.5-1804.1922. Unrestricted upload of a file with a dangerous type is possible, which allows an unauthenticated user to execute arbitrary code via directory traversal.",
+  "profiles": [
+   "vuln",
+   "http",
+   "critical_severity",
+   "cve2021",
+   "cve",
+   "cisa_kev",
+   "aviatrix",
+   "rce"
+  ]
+ },
+ "cisco_hyperflex_cve_2021_1497_vuln": {
+  "severity": "9.8",
+  "desc": "Multiple vulnerabilities in the web-based management interface of Cisco HyperFlex HX could allow an unauthenticated, remote attacker to perform command injection attacks against an affected device.",
+  "profiles": [
+   "vuln",
+   "http",
+   "high_severity",
+   "cve",
+   "cve2021",
+   "cisa_kev",
+   "hyperflex",
+   "cisco"
+  ]
+ },
+ "citrix_cve_2019_19781_vuln": {
+  "severity": "8",
+  "desc": "CVE-2019-19781 - Vulnerability in Citrix Application Delivery Controller, Citrix Gateway, and Citrix SD-WAN WANOP appliance",
+  "profiles": [
+   "vuln",
+   "http",
+   "high_severity",
+   "cve",
+   "cve2019",
+   "cisa_kev",
+   "citrix"
+  ]
+ },
+ "citrix_cve_2023_24488_vuln": {
+  "severity": "6",
+  "desc": "CVE-2023-24488 - XSS Vulnerability in Citrix Application Delivery Controller and Citrix Gateway",
+  "profiles": [
+   "vuln",
+   "http",
+   "medium_severity",
+   "cve",
+   "cve2023",
+   "citrix"
+  ]
+ },
+ "citrix_cve_2023_4966_vuln": {
+  "severity": "9.4",
+  "desc": "CVE-2023-4966 - Retrieve sensitive information such as authentication session cookies in NetScaler ADC and NetScaler Gateway when configured as a Gateway (VPN virtual server, ICA Proxy, CVPN, RDP Proxy).",
+  "profiles": [
+   "vuln",
+   "http",
+   "high_severity",
+   "cve",
+   "cve2023",
+   "cisa_kev",
+   "citrix"
+  ]
+ },
+ "citrix_lastpatcheddate_scan": {
+  "severity": "3",
+  "desc": "Citrix Netscaler Gateway Last Patched Date Scan",
+  "profiles": [
+   "scan",
+   "http",
+   "citrix",
+   "low_severity"
+  ]
+ },
+ "clickjacking_vuln": {
+  "severity": "5",
+  "desc": "Clickjacking, also known as a \"UI redress attack\", is when an attacker uses multiple transparent or opaque layers to trick a user into clicking on a button",
+  "profiles": [
+   "vuln",
+   "http",
+   "medium_severity"
+  ]
+ },
+ "cloudron_cve_2021_40868_vuln": {
+  "severity": "5",
+  "desc": "In Cloudron 6.2, the returnTo parameter on the login page is vulnerable to Reflected XSS.",
+  "profiles": [
+   "vuln",
+   "http",
+   "medium_severity",
+   "cve2021",
+   "cve",
+   "cloudron",
+   "xss"
+  ]
+ },
+ "config_file_scan": {
+  "severity": "3",
+  "desc": "Configuration file finder",
+  "profiles": [
+   "scan",
+   "http",
+   "backup",
+   "low_severity"
+  ]
+ },
+ "confluence_cve_2023_22515_vuln": {
+  "severity": "10",
+  "desc": "Atlassian has been made aware of an issue reported by a handful of customers where external attackers may have exploited a previously unknown vulnerability in publicly accessible Confluence Data Center and Server instances to create unauthorized Confluence administrator accounts and access Confluence instances.",
+  "profiles": [
+   "vuln",
+   "http",
+   "critical_severity",
+   "cve",
+   "cve2023",
+   "confluence",
+   "atlassian"
+  ]
+ },
+ "confluence_cve_2023_22527_vuln": {
+  "severity": "10",
+  "desc": "A template injection vulnerability on out-of-date versions of Confluence Data Center and Server allows an unauthenticated attacker to achieve RCE on an affected version.",
+  "profiles": [
+   "vuln",
+   "http",
+   "critical_severity",
+   "cve",
+   "cve2023",
+   "confluence",
+   "atlassian"
+  ]
+ },
+ "confluence_version_scan": {
+  "severity": "3",
+  "desc": "Fetch Confluence version from target",
+  "profiles": [
+   "scan",
+   "http",
+   "backup",
+   "low_severity",
+   "confluence",
+   "atlassian"
+  ]
+ },
+ "content_security_policy_vuln": {
+  "severity": "3",
+  "desc": "Content-Security-Policy is the name of a HTTP response header that modern browsers use to enhance the security of the document (or web page). The Content-Security-Policy header allows you to restrict how resources such as JavaScript, CSS, or pretty much anything that the browser loads.",
+  "profiles": [
+   "vuln",
+   "http",
+   "low_severity",
+   "csp"
+  ]
+ },
+ "content_type_options_vuln": {
+  "severity": "2",
+  "desc": "",
+  "profiles": [
+   "vuln",
+   "http",
+   "low_severity"
+  ]
+ },
+ "crushftp_cve_2025_31161_vuln": {
+  "severity": "9.8",
+  "desc": "This module checks for a critical improper authentication vulnerability in CrushFTP (CVE-2025-31161). The vulnerability allows unauthenticated users to access sensitive files and execute arbitrary commands, leading to potential data exposure and system compromise.",
+  "profiles": [
+   "crushftp",
+   "vuln",
+   "vulnerability",
+   "http",
+   "cve",
+   "cve2025",
+   "cisa_kev",
+   "high_severity"
+  ]
+ },
+ "crushftp_lastpatcheddate_scan": {
+  "severity": "3",
+  "desc": "CrushFTP Last Patched Date Scan",
+  "profiles": [
+   "scan",
+   "http",
+   "crushftp",
+   "low_severity"
+  ]
+ },
+ "cups_version_scan": {
+  "severity": "3",
+  "desc": "fetch CUPS version from target to help identify CVE-2024-47176",
+  "profiles": [
+   "scan",
+   "http",
+   "backup",
+   "low_severity",
+   "drupal"
+  ]
+ },
+ "cyberoam_netgenie_cve_2021_38702_vuln": {
+  "severity": "6",
+  "desc": "Cyberoam NetGenie C0101B1-20141120-NG11VO devices through 2021-08-14 allow for reflected Cross Site Scripting via the 'u' parameter of ft.php.",
+  "profiles": [
+   "vuln",
+   "http",
+   "medium_severity",
+   "cve2021",
+   "cve",
+   "cyberoam",
+   "netgenie",
+   "xss",
+   "router"
+  ]
+ },
+ "dir_scan": {
+  "severity": "3",
+  "desc": "Interesting Directory Finder",
+  "profiles": [
+   "scan",
+   "http",
+   "backup",
+   "low_severity"
+  ]
+ },
+ "drupal_modules_scan": {
+  "severity": "3",
+  "desc": "fetch drupal version from target",
+  "profiles": [
+   "scan",
+   "http",
+   "backup",
+   "low_severity",
+   "drupal"
+  ]
+ },
+ "drupal_theme_scan": {
+  "severity": "3",
+  "desc": "fetch drupal version from target",
+  "profiles": [
+   "scan",
+   "http",
+   "backup",
+   "low_severity",
+   "drupal"
+  ]
+ },
+ "drupal_version_scan": {
+  "severity": "3",
+  "desc": "fetch drupal version from target",
+  "profiles": [
+   "scan",
+   "http",
+   "backup",
+   "low_severity",
+   "drupal"
+  ]
+ },
+ "exponent_cms_cve_2021_38751_vuln": {
+  "severity": "5",
+  "desc": "A HTTP Host header attack exists in ExponentCMS 2.6 and below in /exponent_constants.php. A modified HTTP header can change links on the webpage to an arbitrary value, leading to a possible attack vector for MITM.",
+  "profiles": [
+   "vuln",
+   "http",
+   "medium_severity",
+   "cve",
+   "exponent_cms",
+   "cve2021"
+  ]
+ },
+ "f5_cve_2020_5902_vuln": {
+  "severity": "9",
+  "desc": "",
+  "profiles": [
+   "vuln",
+   "http",
+   "critical_severity",
+   "cve",
+   "cve2020",
+   "cisa_kev",
+   "f5"
+  ]
+ },
+ "forgerock_am_cve_2021_35464_vuln": {
+  "severity": "9",
+  "desc": "ForgeRock AM server before 7.0 has a Java deserialization vulnerability in the jato.pageSession parameter on multiple pages. The exploitation does not require authentication, and remote code execution can be triggered by sending a single crafted /ccversion/* request to the server. The vulnerability exists due to the usage of Sun ONE Application Framework (JATO) found in versions of Java 8 or earlier",
+  "profiles": [
+   "vuln",
+   "http",
+   "critical_severity",
+   "cve2021",
+   "cve",
+   "rce",
+   "cisa_kev",
+   "openam",
+   "forgerock_am"
+  ]
+ },
+ "ftp_brute": {
+  "severity": "3",
+  "desc": "FTP Bruteforcer",
+  "profiles": [
+   "brute",
+   "ftp"
+  ]
+ },
+ "ftps_brute": {
+  "severity": "3",
+  "desc": "FTPS Bruteforcer",
+  "profiles": [
+   "brute",
+   "ftp"
+  ]
+ },
+ "galera_webtemp_cve_2021_40960_vuln": {
+  "severity": "7",
+  "desc": "Galera WebTemplate 1.0 is affected by a directory traversal vulnerability that could reveal information from /etc/passwd and /etc/shadow.",
+  "profiles": [
+   "vuln",
+   "http",
+   "high_severity",
+   "cve2021",
+   "cve",
+   "galera",
+   "lfi"
+  ]
+ },
+ "geoserver_cve_2024_36401_vuln": {
+  "severity": "9.8",
+  "desc": "CVE-2024-36401 is a critical vulnerability in GeoServer, an opensource server that allows user to edit and share geospatial data. The Geoserver library API passes property names as common-jsxpath library which can execute arbitrary code when processing XPath expressions.",
+  "profiles": [
+   "vuln",
+   "http",
+   "critical_severity",
+   "cve",
+   "cve2024",
+   "geoserver",
+   "cisa_kev"
+  ]
+ },
+ "grafana_cve_2021_43798_vuln": {
+  "severity": "9",
+  "desc": "Grafana unpatched 0 Day LFI is now being actively exploited, it affects only Grafana 8.0+, Vulnerable companies should revoke the secrets they store at their /etc/grafana/grafana.ini as there is no official fix in the meantime.",
+  "profiles": [
+   "vuln",
+   "http",
+   "critical_severity",
+   "grafana",
+   "cve",
+   "cve2021",
+   "cisa_kev",
+   "lfi"
+  ]
+ },
+ "graphql_vuln": {
+  "severity": "3",
+  "desc": "",
+  "profiles": [
+   "vuln",
+   "http",
+   "low_severity",
+   "graphql"
+  ]
+ },
+ "gurock_testrail_cve_2021_40875_vuln": {
+  "severity": "5",
+  "desc": "Improper Access Control in Gurock TestRail versions < 7.2.0.3014 resulted in sensitive information exposure. A threat actor can access the /files.md5 file on the client side of a Gurock TestRail application, disclosing a full list of application files and the corresponding file paths. The corresponding file paths can be tested, and in some cases, result in the disclosure of hardcoded credentials, API keys, or other sensitive data.",
+  "profiles": [
+   "vuln",
+   "http",
+   "medium_severity",
+   "cve2021",
+   "cve",
+   "gurock",
+   "gurock_testrail"
+  ]
+ },
+ "http_cookie_vuln": {
+  "severity": "3",
+  "desc": "This module check for Set-Cookie header best practices.",
+  "profiles": [
+   "vuln",
+   "http",
+   "low_severity"
+  ]
+ },
+ "http_cors_vuln": {
+  "severity": "3",
+  "desc": "",
+  "profiles": [
+   "vuln",
+   "http",
+   "low_severity"
+  ]
+ },
+ "http_html_title_scan": {
+  "severity": "3",
+  "desc": "HTTP HTML Title scan - extracts the TITLE tag which can help identify the application running on the server",
+  "profiles": [
+   "scan",
+   "http",
+   "low_severity"
+  ]
+ },
+ "http_options_enabled_vuln": {
+  "severity": "3",
+  "desc": "",
+  "profiles": [
+   "vuln",
+   "http",
+   "low_severity"
+  ]
+ },
+ "http_redirect_scan": {
+  "severity": "3",
+  "desc": "HTTP Redirect scan checks if a target website responds with a 3xx status code",
+  "profiles": [
+   "scan",
+   "http",
+   "backup",
+   "low_severity"
+  ]
+ },
+ "http_status_scan": {
+  "severity": "3",
+  "desc": "HTTP Status scan",
+  "profiles": [
+   "scan",
+   "http",
+   "backup",
+   "low_severity"
+  ]
+ },
+ "icmp_scan": {
+  "severity": "0",
+  "desc": "check if host is alive through ICMP",
+  "profiles": [
+   "scan",
+   "info",
+   "low_severity"
+  ]
+ },
+ "ivanti_csa_lastpatcheddate_scan": {
+  "severity": "3",
+  "desc": "Ivanti CSA Last Patched Date Scan",
+  "profiles": [
+   "scan",
+   "http",
+   "ivanti",
+   "low_severity"
+  ]
+ },
+ "ivanti_epmm_cve_2023_35082_vuln": {
+  "severity": "9.8",
+  "desc": "CVE-2023-35082 is an authentication bypass in Ivanti Endpoint Manager Mobile (EPMM) and MobileIron Core",
+  "profiles": [
+   "vuln",
+   "http",
+   "high_severity",
+   "cve",
+   "cve2023",
+   "ivanti",
+   "ivanti_epmm",
+   "cisa_kev"
+  ]
+ },
+ "ivanti_epmm_lastpatcheddate_scan": {
+  "severity": "3",
+  "desc": "Ivanti EPMM Last Patched Date Scan",
+  "profiles": [
+   "scan",
+   "http",
+   "ivanti",
+   "low_severity"
+  ]
+ },
+ "ivanti_ics_cve_2023_46805_vuln": {
+  "severity": "8.2",
+  "desc": "CVE-2023-46805 is an authentication bypass that is usually chained with CVE-2024-21887 to perform remote code execution on Ivanti ICS 9.x, 22.x. This module checks whether the mitigations have been applied for CVE-2023-46805.",
+  "profiles": [
+   "vuln",
+   "http",
+   "high_severity",
+   "cve",
+   "cve2023",
+   "cisa_kev",
+   "ivanti",
+   "ivanti_connect_secure",
+   "ivanti_ics"
+  ]
+ },
+ "ivanti_ics_lastpatcheddate_scan": {
+  "severity": "3",
+  "desc": "Ivanti ICS Last Patched Date Scan",
+  "profiles": [
+   "scan",
+   "http",
+   "ivanti",
+   "low_severity"
+  ]
+ },
+ "ivanti_vtm_version_scan": {
+  "severity": "3",
+  "desc": "Ivanti vTM Version Scan",
+  "profiles": [
+   "scan",
+   "http",
+   "ivanti",
+   "low_severity"
+  ]
+ },
+ "jenkins_version_scan": {
+  "severity": "3",
+  "desc": "Jenkins version scan - detects and displays the Jenkins automation server software version.",
+  "profiles": [
+   "scan",
+   "http",
+   "jenkins",
+   "info_severity"
+  ]
+ },
+ "joomla_cve_2023_23752_vuln": {
+  "severity": "5.3",
+  "desc": "Joomla! CVE-2023-23752 - Unauthenticated information disclosure vulnerability allows attackers to access application configuration data through exposed REST API endpoints. Affected versions range from 4.0.0 to < 4.2.8",
+  "profiles": [
+   "vuln",
+   "http",
+   "medium_severity",
+   "cve",
+   "cve2023",
+   "cisa_kev",
+   "joomla"
+  ]
+ },
+ "joomla_template_scan": {
+  "severity": "3",
+  "desc": "fetch joomla version from target",
+  "profiles": [
+   "scan",
+   "http",
+   "backup",
+   "low_severity",
+   "joomla"
+  ]
+ },
+ "joomla_user_enum_scan": {
+  "severity": "3",
+  "desc": "fetch joomla version from target",
+  "profiles": [
+   "scan",
+   "http",
+   "backup",
+   "low_severity",
+   "joomla"
+  ]
+ },
+ "joomla_version_scan": {
+  "severity": "3",
+  "desc": "fetch joomla version from target",
+  "profiles": [
+   "scan",
+   "http",
+   "backup",
+   "low_severity",
+   "joomla"
+  ]
+ },
+ "justwirting_cve_2021_41878_vuln": {
+  "severity": "6",
+  "desc": "A reflected cross-site scripting (XSS) vulnerability exists in the i-Panel Administration System Version 2.0 that enables a remote attacker to execute arbitrary JavaScript code in the browser-based web console.",
+  "profiles": [
+   "vuln",
+   "http",
+   "medium_severity",
+   "cve2021",
+   "cve",
+   "justwriting",
+   "xss"
+  ]
+ },
+ "langflow_cve_2025_3248_vuln": {
+  "severity": "9.8",
+  "desc": "Unauthenticated Remote Code Execution (RCE) in Langflow < 1.3.0 via the /api/v1/validate/code endpoint due to unsafe use of exec(). This module uses a decorator-based execution bypass to trigger code execution",
+  "profiles": [
+   "vuln",
+   "http",
+   "critical_severity",
+   "cve",
+   "cve2025",
+   "cisa_kev",
+   "langflow",
+   "rce"
+  ]
+ },
+ "log4j_cve_2021_44228_vuln": {
+  "severity": "9.8",
+  "desc": "Log4J Remote Code Execution",
+  "profiles": [
+   "vuln",
+   "http",
+   "critical_severity",
+   "cve2021",
+   "cve",
+   "cisa_kev",
+   "log4j",
+   "rce"
+  ]
+ },
+ "majordomo_rce_cve_2026_27174_vuln": {
+  "severity": "9.8",
+  "desc": "Unauthenticated Remote Code Execution vulnerability in MajorDoMo's admin panel PHP console caused by an include order bug and missing exit after redirect. An unauthenticated attacker can execute arbitrary PHP code via a crafted GET request to admin.php's console endpoint.",
+  "profiles": [
+   "vuln",
+   "http",
+   "critical_severity",
+   "cve2026",
+   "cve",
+   "majordomo",
+   "rce",
+   "unauthenticated"
+  ]
+ },
+ "maxsite_cms_cve_2021_35265_vuln": {
+  "severity": "6",
+  "desc": "Reflected cross-site scripting (XSS) vulnerability in MaxSite CMS before V106 via product/page/* allows remote attackers to inject arbitrary web script to a page.",
+  "profiles": [
+   "vuln",
+   "http",
+   "medium_severity",
+   "cve2021",
+   "cve",
+   "maxsite",
+   "xss"
+  ]
+ },
+ "memos_cve_2025_22952_ssrf_vuln": {
+  "severity": "9.8",
+  "desc": "Elestio Memos <= v0.24.0 is vulnerable to Server-Side Request Forgery (SSRF) via the /api/v1/markdown/link:metadata endpoint due to insufficient URL validation.",
+  "profiles": [
+   "vuln",
+   "http",
+   "ssrf",
+   "cve",
+   "cve2025",
+   "memos",
+   "critical_severity"
+  ]
+ },
+ "metabase_cve_2026_72898_vuln": {
+  "severity": "10",
+  "desc": "CVE-2026-72898 is a critical SQL injection vulnerability (CVSS 10.0) affecting multiple self-hosted versions of Metabase. The flaw resides in the POST /api/session/reset_password endpoint, where an unauthenticated remote attacker can inject arbitrary SQL payloads, allowing direct read/write access to the underlying application database (PostgreSQL, MySQL, or MariaDB). Successful exploitation can lead to full administrative control over the Metabase instance.",
+  "profiles": [
+   "vuln",
+   "http",
+   "critical_severity",
+   "cve",
+   "cve2026",
+   "sqli",
+   "metabase",
+   "cisa_kev"
+  ]
+ },
+ "meteobridge_cve_2025_4008_vuln": {
+  "severity": "8.7",
+  "desc": "MeteoBridge <= 6.1 is vulnerable to unauthenticated command injection via the templatefile parameter in template.cgi, allowing remote code execution with root privileges.",
+  "profiles": [
+   "vuln",
+   "http",
+   "high_severity",
+   "cve",
+   "cve2025",
+   "cisa_kev",
+   "meteobridge",
+   "rce"
+  ]
+ },
+ "moveit_version_scan": {
+  "severity": "3",
+  "desc": "MoveIt version scan - detects and shows Progress MoveIt software and its version",
+  "profiles": [
+   "scan",
+   "http",
+   "moveit",
+   "low_severity"
+  ]
+ },
+ "msexchange_cve_2021_26855_vuln": {
+  "severity": "9",
+  "desc": "",
+  "profiles": [
+   "vuln",
+   "http",
+   "critical_severity",
+   "msexchange",
+   "cve",
+   "cve2021",
+   "cisa_kev"
+  ]
+ },
+ "msexchange_cve_2021_34473_vuln": {
+  "severity": "9",
+  "desc": "Microsoft Exchange Server Remote Code Execution Vulnerability This CVE ID is unique from CVE-2021-31196, CVE-2021-31206.",
+  "profiles": [
+   "vuln",
+   "http",
+   "critical_severity",
+   "msexchange",
+   "cve",
+   "cve2021",
+   "cisa_kev",
+   "rce"
+  ]
+ },
+ "nextjs_cve_2025_55182_vuln": {
+  "severity": "10.0",
+  "desc": "CVE-2025-55182/CVE-2025-66478(popularly known as react2Shell) is a critical vulnerability in react and frameworks/tools that support React Server Components. Affected versions: - reactjs: v19.0, 19.1.0, 19.1.1 and 19.2.0 - nextjs: v15.x, 16.x, 14.3.0-canary.77 and later canary releases This vulnerability exploits the react flight protocol which is used by RSC to deserialize the input from client. It leads to unauthenticated RCE on the server. NOTE: When scanning local development servers ('next dev'), use '--timeout 20' to account for initial compilation latency. Production servers do not require this. NOTE: CVE-2025-66478 was identified as a duplicate of CVE-2025-55182, and hence was rejected later.",
+  "profiles": [
+   "vuln",
+   "http",
+   "critical_severity",
+   "cve",
+   "cve2025",
+   "reactjs",
+   "react2shell",
+   "nextjs",
+   "rce",
+   "cisa_kev"
+  ]
+ },
+ "nexus_cve_2024_4956_vuln": {
+  "severity": "7.5",
+  "desc": "Detects Sonatype Nexus Repository Manager CVE-2024-4956 unauthenticated path traversal allowing arbitrary file read.",
+  "profiles": [
+   "vuln",
+   "http",
+   "nexus",
+   "cve",
+   "cve2024",
+   "high_severity"
+  ]
+ },
+ "nginx_ui_cve_2026_33032_vuln": {
+  "severity": "9.8",
+  "desc": "Detects a Broken Access Control vulnerability in Nginx UI versions prior to 2.3.4. The `/mcp_message` endpoint processes unauthenticated JSON-RPC requests and returns a JSON-RPC error indicating a missing session ID instead of rejecting the request with an authentication error. Successful detection indicates the endpoint is reachable without authentication and is likely vulnerable to CVE-2026-33032.",
+  "profiles": [
+   "vuln",
+   "http",
+   "cve",
+   "cve2026",
+   "nginx_ui",
+   "mcp",
+   "unauth",
+   "critical_severity"
+  ]
+ },
+ "novnc_cve_2021_3654_vuln": {
+  "severity": "3",
+  "desc": "A user-controlled input redirects noVNC users to an external website.",
+  "profiles": [
+   "vuln",
+   "http",
+   "low_severity",
+   "cve2021",
+   "cve",
+   "novnc",
+   "open_redirect"
+  ]
+ },
+ "omigod_cve_2021_38647_vuln": {
+  "severity": "9",
+  "desc": "Open Management Infrastructure Remote Code Execution Vulnerability",
+  "profiles": [
+   "vuln",
+   "http",
+   "critical_severity",
+   "cve2021",
+   "cve",
+   "cisa_kev",
+   "omigod",
+   "rce"
+  ]
+ },
+ "paloalto_globalprotect_cve_2025_0133_vuln": {
+  "severity": "6.9",
+  "desc": "CVE-2025-0133 reflected cross-site scripting (XSS) vulnerability in the GlobalProtect gateway and portal features of Palo Alto Networks PAN-OS software enables execution of malicious JavaScript.",
+  "profiles": [
+   "vuln",
+   "vulnerability",
+   "http",
+   "medium_severity",
+   "cve",
+   "cve2025",
+   "paloalto",
+   "paloalto_globalprotect",
+   "globalprotect",
+   "panos",
+   "cisa_kev"
+  ]
+ },
+ "paloalto_panos_cve_2025_0108_vuln": {
+  "severity": "8.8",
+  "desc": "CVE-2025-0108 is an authentication bypass in the Palo Alto Networks PAN-OS software, which enables an unauthenticated attacker with network access to the management web interface to bypass the authentication",
+  "profiles": [
+   "vuln",
+   "http",
+   "high_severity",
+   "cve",
+   "cve2025",
+   "paloalto",
+   "paloalto_panos",
+   "panos",
+   "cisa_kev"
+  ]
+ },
+ "payara_cve_2021_41381_vuln": {
+  "severity": "5",
+  "desc": "Payara Micro Community 5.2021.6 and below allows Directory Traversal",
+  "profiles": [
+   "vuln",
+   "http",
+   "medium_severity",
+   "cve2021",
+   "cve",
+   "payara",
+   "lfi"
+  ]
+ },
+ "phpinfo_cve_2021_37704_vuln": {
+  "severity": "4",
+  "desc": "phpinfo() exposure in unprotected composer vendor folder via phpfastcache/phpfastcache.",
+  "profiles": [
+   "vuln",
+   "http",
+   "medium_severity",
+   "cve2021",
+   "cve",
+   "exposure",
+   "phpfastcache"
+  ]
+ },
+ "placeos_cve_2021_41826_vuln": {
+  "severity": "3",
+  "desc": "PlaceOS Authentication Service before 1.29.10.0 allows app/controllers/auth/sessions_controller.rb open redirect",
+  "profiles": [
+   "vuln",
+   "http",
+   "low_severity",
+   "cve2021",
+   "cve",
+   "placeos",
+   "open_redirect"
+  ]
+ },
+ "pma_scan": {
+  "severity": "3",
+  "desc": "php my admin finder",
+  "profiles": [
+   "scan",
+   "http",
+   "backup",
+   "low_severity"
+  ]
+ },
+ "pop3_brute": {
+  "severity": "3",
+  "desc": "POP3 Bruteforcer",
+  "profiles": [
+   "brute",
+   "pop3"
+  ]
+ },
+ "pop3s_brute": {
+  "severity": "3",
+  "desc": "POP3 SSL Bruteforcer",
+  "profiles": [
+   "brute",
+   "pop3"
+  ]
+ },
+ "port_scan": {
+  "severity": "0",
+  "desc": "Find open ports and services",
+  "profiles": [
+   "scan",
+   "http",
+   "info",
+   "low_severity"
+  ]
+ },
+ "prestashop_cve_2021_37538_vuln": {
+  "severity": "9",
+  "desc": "PrestaShop SmartBlog by SmartDataSoft < 4.0.6 is vulnerable to a SQL injection in the blog archive functionality.",
+  "profiles": [
+   "vuln",
+   "http",
+   "critical_severity",
+   "cve2021",
+   "cve",
+   "prestashop",
+   "sqli"
+  ]
+ },
+ "puneethreddyhc_sqli_cve_2021_41648_vuln": {
+  "severity": "8",
+  "desc": "An un-authenticated SQL Injection exists in PuneethReddyHC online-shopping-system-advanced through the /action.php prId parameter. Using a post request does not sanitize the user input.",
+  "profiles": [
+   "vuln",
+   "http",
+   "high_severity",
+   "cve2021",
+   "cve",
+   "sqli"
+  ]
+ },
+ "puneethreddyhc_sqli_cve_2021_41649_vuln": {
+  "severity": "8",
+  "desc": "An un-authenticated SQL Injection exists in PuneethReddyHC online-shopping-system-advanced through the /homeaction.php cat_id parameter. Using a post request does not sanitize the user input.",
+  "profiles": [
+   "vuln",
+   "http",
+   "high_severity",
+   "cve2021",
+   "cve",
+   "sqli"
+  ]
+ },
+ "qsan_storage_xss_cve_2021_37216_vuln": {
+  "severity": "6",
+  "desc": "QSAN Storage Manager header page parameters does not filter special characters. Remote attackers can inject JavaScript without logging in and launch reflected XSS attacks to access and modify specific data.",
+  "profiles": [
+   "vuln",
+   "http",
+   "medium_severity",
+   "cve2021",
+   "cve",
+   "qsan",
+   "xss"
+  ]
+ },
+ "server_version_vuln": {
+  "severity": "3",
+  "desc": "",
+  "profiles": [
+   "vuln",
+   "http",
+   "low_severity"
+  ]
+ },
+ "siyuan_cve_2026_34605_vuln": {
+  "severity": "",
+  "desc": "Detects a reflected Cross-Site Scripting (XSS) vulnerability in SiYuan Note versions up to 3.6.1. The application improperly sanitizes SVG content supplied to the `/api/icon/getDynamicIcon` endpoint, allowing SVG elements with namespace prefixes to bypass filtering. Successful detection indicates that attacker-controlled SVG content is reflected in the generated image response and may lead to client-side JavaScript execution when processed by a user's browser.",
+  "profiles": [
+   "vuln",
+   "http",
+   "cve",
+   "cve2026",
+   "siyuan",
+   "xss"
+  ]
+ },
+ "smartermail_cve_2026_24423_vuln": {
+  "severity": "9.3",
+  "desc": "CVE-2026-24423 is a critical unauthenticated remote code execution vulnerability in SmarterTools SmarterMail before build 9511. The ConnectToHub API endpoint (/api/v1/settings/sysadmin/connect-to-hub) allows anonymous users to trigger arbitrary command execution via attacker-controlled hubAddress parameter. This module safely probes the vulnerable endpoint with a non-routable hubAddress; vulnerable versions process the anonymous request and return SmarterMail-specific response data (e.g. machineName), while patched versions (9511+) require authentication and reject the request.",
+  "profiles": [
+   "vuln",
+   "http",
+   "critical_severity",
+   "cve",
+   "cve2026",
+   "smartermail",
+   "smartertools",
+   "cisa_kev"
+  ]
+ },
+ "smartermail_version_scan": {
+  "severity": "1",
+  "desc": "SmarterMail Version Scan - extracts version from the /api/v1/licensing/about API",
+  "profiles": [
+   "scan",
+   "http",
+   "info",
+   "smartermail",
+   "smartertools"
+  ]
+ },
+ "smb_brute": {
+  "severity": "3",
+  "desc": "SMB Bruteforcer",
+  "profiles": [
+   "brute",
+   "brute_force",
+   "smb"
+  ]
+ },
+ "smtp_brute": {
+  "severity": "3",
+  "desc": "SMTP Bruteforcer",
+  "profiles": [
+   "brute",
+   "smtp"
+  ]
+ },
+ "smtps_brute": {
+  "severity": "3",
+  "desc": "SMTPS Bruteforcer",
+  "profiles": [
+   "brute",
+   "smtp"
+  ]
+ },
+ "sonicwall_sslvpn_cve_2024_53704_vuln": {
+  "severity": "8.2",
+  "desc": "CVE-2024-53704 Is an Improper Authentication vulnerability in the SonicWALL SSLVPN authentication mechanism which allows a remote attacker to bypass authentication.",
+  "profiles": [
+   "vuln",
+   "http",
+   "high_severity",
+   "cve",
+   "cve2024",
+   "sonicwall",
+   "cisa_kev"
+  ]
+ },
+ "ssh_brute": {
+  "severity": "3",
+  "desc": "SSH Bruteforcer",
+  "profiles": [
+   "brute",
+   "ssh"
+  ]
+ },
+ "ssl_certificate_weak_signature_vuln": {
+  "severity": "6",
+  "desc": "check if there are any ssl_certificate vulnerabilities present",
+  "profiles": [
+   "vuln",
+   "ssl"
+  ]
+ },
+ "ssl_expired_certificate_vuln": {
+  "severity": "6",
+  "desc": "check if there are any ssl_certificate vulnerabilities present",
+  "profiles": [
+   "vuln",
+   "ssl"
+  ]
+ },
+ "ssl_expiring_certificate_scan": {
+  "severity": "6",
+  "desc": "check if the ssl certificate is expiring soon",
+  "profiles": [
+   "scan",
+   "ssl"
+  ]
+ },
+ "ssl_self_signed_certificate_vuln": {
+  "severity": "6",
+  "desc": "check if the ssl certificate is self-signed",
+  "profiles": [
+   "vuln",
+   "ssl"
+  ]
+ },
+ "ssl_weak_cipher_vuln": {
+  "severity": "6",
+  "desc": "check if ssl version is unsafe or uses any bad ciphers.",
+  "profiles": [
+   "vuln",
+   "ssl"
+  ]
+ },
+ "ssl_weak_version_vuln": {
+  "severity": "6",
+  "desc": "check if ssl version is unsafe or uses any bad ciphers.",
+  "profiles": [
+   "vuln",
+   "ssl"
+  ]
+ },
+ "strict_transport_security_vuln": {
+  "severity": "3",
+  "desc": "The HTTP Strict Transport Security (Strict-Transport-Security) header informs the browser that it should never load a site using HTTP and should automatically convert all attempts to access the site using HTTP to HTTPS requests instead.",
+  "profiles": [
+   "vuln",
+   "http",
+   "low_severity"
+  ]
+ },
+ "subdomain_scan": {
+  "severity": "0",
+  "desc": "Find subdomains using different sources on internet",
+  "profiles": [
+   "scan",
+   "info",
+   "low_severity"
+  ]
+ },
+ "subdomain_takeover_vuln": {
+  "severity": "5",
+  "desc": "let us assume that example.com is the target and that the team running example.com have a bug bounty programme. While enumerating all of the subdomains belonging to example.com \u2014 a process that we will explore later \u2014 a hacker stumbles across subdomain.example.com, a subdomain pointing to GitHub pages. We can determine this by reviewing the subdomain's DNS records; in this example, subdomain.example.com has multiple A records pointing to GitHub's dedicated IP addresses for custom pages.",
+  "profiles": [
+   "vuln",
+   "http",
+   "medium_severity",
+   "takeover"
+  ]
+ },
+ "teamcity_cve_2024_27198_vuln": {
+  "severity": "9.8",
+  "desc": "In JetBrains TeamCity before 2023.11.4 authentication bypass allowing to perform admin actions was possible",
+  "profiles": [
+   "vuln",
+   "http",
+   "critical_severity",
+   "cve",
+   "cve2024",
+   "cisa_kev",
+   "jetbrains",
+   "teamcity"
+  ]
+ },
+ "telnet_brute": {
+  "severity": "3",
+  "desc": "Telnet Bruteforcer",
+  "profiles": [
+   "brute",
+   "telnet"
+  ]
+ },
+ "tieline_cve_2021_35336_vuln": {
+  "severity": "9",
+  "desc": "Finding the Tieline Admin Panels with default credentials.",
+  "profiles": [
+   "vuln",
+   "http",
+   "critical_severity",
+   "cve2021",
+   "cve",
+   "tieline"
+  ]
+ },
+ "tjws_cve_2021_37573_vuln": {
+  "severity": "6",
+  "desc": "A reflected cross-site scripting (XSS) vulnerability in the web server Tiny Java Web Server and Servlet Container (TJWS) <=1.115 allows an adversary to inject malicious code on the server's 404 Page not Found error page.",
+  "profiles": [
+   "vuln",
+   "http",
+   "medium_severity",
+   "cve2021",
+   "cve",
+   "tjws",
+   "xss"
+  ]
+ },
+ "vbulletin_cve_2019_16759_vuln": {
+  "severity": "9",
+  "desc": "",
+  "profiles": [
+   "vuln",
+   "http",
+   "critical_severity",
+   "vbulletin",
+   "cve",
+   "cve2019",
+   "cisa_kev"
+  ]
+ },
+ "viewdns_reverse_iplookup_scan": {
+  "severity": "3",
+  "desc": "reverse lookup for target ip",
+  "profiles": [
+   "scan",
+   "http",
+   "backup",
+   "low_severity",
+   "reverse_lookup"
+  ]
+ },
+ "vite_cve_2025_31125_vuln": {
+  "severity": "7.5",
+  "desc": "Vite is a frontend tooling framework for JavaScript. Vite exposes content of non-allowed files using ?inline&import or ?raw?import. Only apps explicitly exposing the Vite dev server to the network (using --host or server.host config option) are affected.",
+  "profiles": [
+   "vuln",
+   "http",
+   "high_severity",
+   "cve",
+   "cve2025",
+   "cisa_kev",
+   "vite"
+  ]
+ },
+ "waf_scan": {
+  "severity": "3",
+  "desc": "waf detect",
+  "profiles": [
+   "scan",
+   "http",
+   "backup",
+   "low_severity",
+   "waf"
+  ]
+ },
+ "web_technologies_scan": {
+  "severity": "3",
+  "desc": "Detect Web technologies",
+  "profiles": [
+   "scan",
+   "http",
+   "backup",
+   "low_severity",
+   "web",
+   "whatweb",
+   "wappalyzer"
+  ]
+ },
+ "wordpress_core_cve_2026_63030_vuln": {
+  "severity": "9.8",
+  "desc": "WordPress Core versions 6.9.0 through 6.9.4 and 7.0.0 through 7.0.1 are vulnerable to a pre-authentication route confusion flaw in the REST API batch endpoint (/?rest_route=/batch/v1). A specially crafted nested batch request can desynchronize the batch router, allowing unauthenticated requests to reach unintended REST API handlers and bypass authorization checks. This vulnerability can be chained with CVE-2026-60137 to enable unauthenticated database extraction and may ultimately lead to remote code execution.",
+  "profiles": [
+   "http",
+   "vuln",
+   "wordpress",
+   "cve",
+   "cve2026",
+   "critical_severity",
+   "cisa_kev"
+  ]
+ },
+ "wordpress_version_scan": {
+  "severity": "3",
+  "desc": "WordPress Version Scan - extracts WP version number from /wp-admin/install.php",
+  "profiles": [
+   "scan",
+   "http",
+   "backup",
+   "low_severity",
+   "wordpress"
+  ]
+ },
+ "wp_plugin_cve_2021_38314_vuln": {
+  "severity": "7",
+  "desc": "Sensitive Information Leakage - The Gutenberg Template Library & Redux Framework plugin <= 4.2.11 for WordPress",
+  "profiles": [
+   "vuln",
+   "http",
+   "high_severity",
+   "cve2021",
+   "cve",
+   "wordpress",
+   "redux",
+   "wp_plugin"
+  ]
+ },
+ "wp_plugin_cve_2021_39316_vuln": {
+  "severity": "7",
+  "desc": "The Zoomsounds plugin <= 6.45 for WordPress allows arbitrary files, including sensitive configuration files such as wp-config.php, to be downloaded via the `dzsap_download` action using directory traversal in the `link` parameter.",
+  "profiles": [
+   "vuln",
+   "http",
+   "high_severity",
+   "cve2021",
+   "cve",
+   "wordpress",
+   "lfi",
+   "wp_plugin"
+  ]
+ },
+ "wp_plugin_cve_2021_39320_vuln": {
+  "severity": "6",
+  "desc": "The underConstruction plugin <= 1.18 for WordPress echoes out the raw value of `$GLOBALS['PHP_SELF']` in the ucOptions.php file. On certain configurations including Apache+modPHP, this makes it possible to use it to perform a reflected Cross-Site Scripting attack by injecting malicious code in the request path.",
+  "profiles": [
+   "vuln",
+   "http",
+   "medium_severity",
+   "cve2021",
+   "cve",
+   "wordpress",
+   "xss",
+   "wp_plugin"
+  ]
+ },
+ "wp_plugin_cve_2023_47668_vuln": {
+  "severity": "5.3",
+  "desc": "The Membership Plugin Restrict Content plugin for WordPress is vulnerable to Sensitive Information Exposure in all versions up to, and including, 3.2.7 via the legacy log file. This makes it possible for unauthenticated attackers to extract sensitive data including debug information.",
+  "profiles": [
+   "vuln",
+   "http",
+   "cve",
+   "cve2023",
+   "medium_severity",
+   "wordpress"
+  ]
+ },
+ "wp_plugin_cve_2023_6875_vuln": {
+  "severity": "9",
+  "desc": "POST SMTP Mailer \u2013 Email log, Delivery Failure Notifications and Best Mail SMTP for WordPress <= 2.8.7 \u2013 Unauthenticated Stored Cross-Site Scripting via device",
+  "profiles": [
+   "vuln",
+   "http",
+   "critical_severity",
+   "cve2023",
+   "cve",
+   "wordpress",
+   "wp_plugin"
+  ]
+ },
+ "wp_plugin_scan": {
+  "severity": "3",
+  "desc": "Directory, Backup finder",
+  "profiles": [
+   "scan",
+   "http",
+   "backup",
+   "low_severity",
+   "wordpress"
+  ]
+ },
+ "wp_theme_scan": {
+  "severity": "3",
+  "desc": "Directory, Backup finder",
+  "profiles": [
+   "scan",
+   "http",
+   "backup",
+   "low_severity",
+   "wordpress",
+   "wp_theme"
+  ]
+ },
+ "wp_timethumbs_scan": {
+  "severity": "3",
+  "desc": "Directory, Backup finder",
+  "profiles": [
+   "scan",
+   "http",
+   "backup",
+   "low_severity",
+   "wp_timethumbs",
+   "wordpress"
+  ]
+ },
+ "wp_xmlrpc_bruteforce_vuln": {
+  "severity": "3",
+  "desc": "",
+  "profiles": [
+   "vuln",
+   "http",
+   "low_severity",
+   "wordpress"
+  ]
+ },
+ "wp_xmlrpc_dos_vuln": {
+  "severity": "3",
+  "desc": "",
+  "profiles": [
+   "vuln",
+   "http",
+   "wordpress"
+  ]
+ },
+ "wp_xmlrpc_pingback_vuln": {
+  "severity": "3",
+  "desc": "",
+  "profiles": [
+   "vuln",
+   "http",
+   "wordpress"
+  ]
+ },
+ "x_powered_by_vuln": {
+  "severity": "3",
+  "desc": "",
+  "profiles": [
+   "vuln",
+   "http",
+   "low_severity"
+  ]
+ },
+ "x_xss_protection_vuln": {
+  "severity": "3",
+  "desc": "",
+  "profiles": [
+   "vuln",
+   "http",
+   "low_severity"
+  ]
+ },
+ "xdebug_rce_vuln": {
+  "severity": "10",
+  "desc": "",
+  "profiles": [
+   "vuln",
+   "http",
+   "critical_severity",
+   "rce"
+  ]
+ },
+ "zoho_cve_2021_40539_vuln": {
+  "severity": "9",
+  "desc": "Zoho ManageEngine ADSelfService Plus version 6113 and prior is vulnerable to REST API authentication bypass with resultant remote code execution.",
+  "profiles": [
+   "vuln",
+   "http",
+   "critical_severity",
+   "cve2021",
+   "cve",
+   "cisa_kev",
+   "zoho",
+   "rce"
+  ]
+ }
+}

@@ -1,0 +1,245 @@
+# Nettacker Android
+
+Aplikasi Android (Kotlin + Jetpack Compose Material 3) yang membungkus **OWASP Nettacker** asli
+lewat **Chaquopy** (Python 3.11). Semua fitur berjalan lokal di perangkat, arm64-v8a saja.
+
+> ⚠️ **Hanya untuk pengujian keamanan yang sah.** Scan hanya boleh dijalankan ke target milik
+> sendiri atau target yang Anda punya izin tertulis. Aplikasi menampilkan dialog peringatan
+> sebelum scan pertama (tombol "Saya mengerti").
+
+---
+
+## 1. Status verifikasi
+
+| Item | Hasil |
+|---|---|
+| Nettacker sumber | `nettacker-src` = commit `295d2a4a5ce7a3257ab79aae916becb63a2ab779` (master, versi 0.4.2-dev) |
+| Nettacker terpasang (pip) | **0.4.1** (`nettacker==0.4.1`, release "QUIN") |
+| Versi di aplikasi | Chaquopy `pip install nettacker==0.4.1`, About screen menampilkan `0.4.1` |
+| APK debug | `app/build/outputs/apk/debug/app-debug.apk` — **±61,1 MB** (64.097.267 byte) |
+| Modul YAML di dalam APK | **158 file YAML** di `assets/chaquopy/requirements-common.imy`: **134 modul** (`nettacker/modules/**.yaml`) + 24 file locale (`nettacker/locale/*.yaml`) |
+| Manual di assets | `app/src/main/assets/nettacker_manual.txt` (14.404 byte) — dibuat dari output asli `--help` & `--show-all-modules` |
+| Modul yang dikenal aplikasi | **134 modul** (sama dengan jumlah YAML modul di paket pip) |
+
+Bukti desktop (dijalankan di workspace yang sama):
+
+```
+$ .venv/bin/nettacker -i 127.0.0.1 -m port_scan -g 8080 -t 10 -T 3 -o docs/nettacker/proof/result6.json
+[+] report saved in .../result6.json
+[+] ScanID: qgcuzczbvopppqvnsjlpuolyqgtihedc done!
+```
+
+Snippet `docs/nettacker/proof/result6.json` (1 event):
+
+```json
+[{"scan_id": "qgcuzczbvopppqvnsjlpuolyqgtihedc", "target": "127.0.0.1", "module_name": "port_scan",
+  "port": 8080, "event": "host: 127.0.0.1 method: tcp_connect_send_and_receive port: 8080 ...",
+  "json_event": {"timeout": 3, "host": "127.0.0.1", "port": 8080, ...}}]
+```
+
+Pemanggilan dari Android (`nettacker_bridge.py`) memakai jalur yang sama: argumen dari
+`CommandValidator` (Kotlin) → `sys.argv = ["nettacker", ...args, "-o", outPath]` →
+`Nettacker()` → `expand_targets()` → `scan_target_group()` di thread (bukan multiprocessing) →
+`create_report()` → baca JSON. Jadi format output Android = format output desktop di atas.
+
+---
+
+## 2. Yang dibutuhkan untuk build dari nol (cloud Linux, tanpa Android Studio)
+
+- JDK 17 (`/usr/lib/jvm/java-17-openjdk-amd64`)
+- Android SDK di `/opt/android-sdk` (cmdline-tools, `platforms;android-35`,
+  `build-tools;35.0.0`, `platform-tools`), `local.properties` berisi `sdk.dir=/opt/android-sdk`
+- Python 3.11 untuk venv build (`python3 -m venv .venv`)
+- Koneksi internet (unduh Gradle 8.14.3, AGP, dependency Maven, wheel pip)
+
+```bash
+export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+export ANDROID_HOME=/opt/android-sdk
+export GRADLE_USER_HOME=/root/.gradle-clean   # hindari init.gradle rusak di /root/.gradle bila ada
+./gradlew assembleDebug
+```
+
+> Catatan: `build.gradle.kts` memakai `buildPython = listOf("/workspace/.venv/bin/python")`
+> (absolut, sesuai workspace ini). Di mesin lain ganti path itu ke venv Python 3.11 Anda.
+
+### 2.1 Reproduksi langkah Nettacker (yang dilakukan sebelum menulis kode)
+
+```bash
+git clone --depth 1 https://github.com/OWASP/Nettacker.git nettacker-src   # commit 295d2a4a...
+python3 -m venv .venv
+.venv/bin/pip install nettacker==0.4.1
+.venv/bin/pip show nettacker
+.venv/bin/nettacker --help                > docs/nettacker/help.txt
+.venv/bin/nettacker --show-all-modules    > docs/nettacker/show-all-modules.txt
+.venv/bin/nettacker --show-all-profiles   > docs/nettacker/show-all-profiles.txt
+```
+
+- Lokasi paket: `.venv/lib/python3.11/site-packages/nettacker`
+- **YAML modul disertakan di paket pip**: 134 file `nettacker/modules/**/*.yaml`
+  (brute, scan, vuln) + 24 locale. Tidak perlu menyalin dari `nettacker-src` ke assets.
+- `docs/nettacker/nettacker_manual.txt` → disalin ke `app/src/main/assets/nettacker_manual.txt`
+  dan dikirim sebagai system prompt setiap request AI.
+
+### 2.2 Dependency Python & risiko native (Chaquopy)
+
+Dependency dari metadata `nettacker 0.4.1` (pip):
+
+```
+aiohttp, apsw, argparse, asyncio, flask, impacket, ipaddr, multiprocess, netaddr,
+paramiko, py3dns, pymysql, pyopenssl, pysocks, pyyaml, requests, sqlalchemy,
+texttable, uvloop, zipp
+```
+
+Risiko native (butuh `.so` arm64): **cryptography** (Rust), **pyOpenSSL** (butuh cryptography),
+**cffi**, **bcrypt**, **PyNaCl** (libsodium), **pycryptodomex**, **PyYAML** (libyaml),
+**aiohttp** (yarl/multidict/frozenlist), **uvloop**, **apsw** (SQLite C), **markupsafe**.
+
+Solusi yang dipakai (semua wheel ada di `tools/wheels/`, di-install lewat `pip { install("... @ file:///...") }`):
+
+| Paket | Masalah | Penanganan |
+|---|---|---|
+| `cryptography` | versi terbaru butuh compile | pin **42.0.8** (wheel Chaquopy cp311 arm64) |
+| `pyOpenSSL` | 23.x butuh cryptography <42 | pin **24.3.0**; batas `pyopenssl<24` di metadata nettacker dilonggarkan jadi `<25` (hanya di METADATA wheel lokal) |
+| `cffi`, `pycryptodomex`, `PyYAML`, `aiohttp`, `bcrypt`, `PyNaCl` | butuh wheel Android | pin **1.17.1 / 3.21.0 / 6.0.3 / 3.10.10 / 3.1.7 / 1.5.0** |
+| `paramiko` | 3.5.1 minta `bcrypt>=3.2`, Chaquopy hanya punya 3.1.7 | wheel lokal 3.5.1 dari sdist resmi, batas `bcrypt>=3.1.7` (API `bcrypt.kdf` sama) |
+| `impacket` | hanya sdist di PyPI | wheel pure-python 0.11.0 dibangun dari sdist resmi |
+| `apsw` | tidak ada wheel Android; Nettacker `try: import apsw except ImportError` | wheel placeholder metadata-only 3.50.0.0; `use_apsw_for_sqlite=False` → fallback SQLAlchemy |
+| `uvloop` | tidak ada wheel Android; modul `uvloop.py` shim disediakan | wheel placeholder metadata-only 0.21.0 |
+| `ipaddr` | hanya sdist, tidak pernah di-import Nettacker | wheel placeholder metadata-only 2.2.0 |
+| `ldapdomaindump` | Chaquopy gagal memindahkan `.data/` | wheel lokal tanpa `ldapdomaindump-0.10.0.data/` |
+| `yarl`, `multidict`, `frozenlist` | tidak di-pin | wheel pure-python terbaru dari PyPI (yarl 1.25.1, multidict 6.9.1, frozenlist 1.8.0) |
+
+Catatan: **tidak ada scanner buatan sendiri** — yang dieksekusi tetap kode OWASP Nettacker 0.4.1.
+
+---
+
+## 3. Versi dependency
+
+**Build:** Gradle 8.14.3 · AGP 8.13.2 · Kotlin 2.2.21 · KSP 2.2.21-2.0.5 · Chaquopy **17.2.0**
+(versi Chaquopy terbaru yang kompatibel dengan AGP 8.13.2; Python 3.11) · JDK 17 ·
+compileSdk/targetSdk **35**, minSdk **26**, ABI **arm64-v8a** saja.
+
+**Android (Kotlin):**
+`compose-bom 2025.05.01` (ui/graphics/tooling-preview/material3 dari BOM) ·
+`material-icons-extended 1.7.8` · `core-ktx 1.16.0` · `activity-compose 1.10.1` ·
+`lifecycle-runtime-ktx 2.9.1` · `lifecycle-viewmodel-compose 2.9.1` ·
+`navigation-compose 2.9.0` · `room 2.7.2` (runtime, ktx, compiler via KSP) ·
+`security-crypto 1.1.0` · `datastore-preferences 1.1.7` · `okhttp 4.12.0` ·
+`kotlinx-coroutines-android 1.10.2` · `kotlinx-serialization-json 1.8.1`
+
+> Versi di atas sengaja dipilih yang masih mendukung compileSdk 35 / AGP 8.13.2. Versi
+> AndroidX terbaru (Compose 2026.12, core 1.19, activity 1.13, okhttp 5.x) menuntut
+> compileSdk 37 / AGP 9.1 dan ditolak build.
+
+**Python (dalam APK, hasil `pip install` Chaquopy):**
+nettacker 0.4.1 · aiohttp 3.10.10 · apsw 3.50.0.0 (placeholder) · argparse 1.4.0 ·
+asyncio 3.4.3 · attrs 26.1.0 · bcrypt 3.1.7 · blinker 1.9.0 · certifi 2026.11.20 ·
+cffi 1.17.1 · charset-normalizer 3.5.3 · click 8.5.1 · cryptography 42.0.8 · dill 0.4.1 ·
+dnspython 2.9.2 · dsinternals 1.2.5 · flask 3.1.3 · frozenlist 1.8.0 · future 1.0.0 ·
+idna 3.22 · impacket 0.11.0 · ipaddr 2.2.0 (placeholder) · itsdangerous 2.2.0 ·
+jinja2 3.1.6 · ldap3 2.9.1 · ldapdomaindump 0.10.0 · markupsafe 3.0.3 · multidict 6.9.1 ·
+multiprocess 0.70.19 · netaddr 0.9.0 · paramiko 3.5.1 · propcache 0.5.4 · py3dns 4.0.2 ·
+pyasn1 0.6.5 · pycparser 3.12 · pycryptodomex 3.21.0 · pymysql 1.2.4 · PyNaCl 1.5.0 ·
+pyOpenSSL 24.3.0 · PySocks 1.7.1 · PyYAML 6.0.3 · requests 2.34.2 · six 1.17.0 ·
+SQLAlchemy 2.1.10 · texttable 1.7.8 · typing_extensions 4.16.0 · urllib3 2.8.1 ·
+uvloop 0.21.0 (placeholder) · Werkzeug 3.1.9 · yarl 1.25.1 · zipp 3.23.1
+
+---
+
+## 4. Arsitektur singkat
+
+```
+app/src/main/
+├── assets/nettacker_manual.txt          # manual dari output asli Nettacker
+├── python/
+│   ├── nettacker_bridge.py              # configure / scan / read_report / list_modules / cancel
+│   └── uvloop.py                        # shim (Android tidak punya uvloop)
+└── java/com/nettacker/android/
+    ├── MainActivity.kt                  # single Activity, Splash → Scaffold 4 tab
+    ├── engine/PythonEngine.kt           # panggil bridge via Chaquopy (Dispatchers.IO)
+    ├── security/CommandValidator.kt     # validasi perintah (Kotlin, wajib)
+    ├── ai/AiClient.kt, AiService.kt     # OkHttp → OpenAI-compatible /chat/completions
+    ├── data/                            # Room (ScanRecord, CommandRecord), SettingsStore (EncryptedSharedPreferences)
+    ├── ui/AppViewModel.kt               # state, coroutine scan & AI
+    ├── ui/components/Terminal.kt        # kartu perintah + log terminal
+    ├── ui/screens/                      # MatrixSplashScreen, AiTab, ManualTab, HistoryTab, SettingsTab
+    └── ui/theme/                        # Material 3 dark + warna matrix
+```
+
+### Validasi perintah (Kotlin, berlaku untuk AI, hasil edit, dan terminal manual)
+
+- split argumen; tolak karakter shell `` ; & | > < ` $ ( ) `` dan newline
+- kata pertama harus `nettacker`
+- allowlist flag: `-i -l -m -x -g -s -r -t -M -T -w -u -p --profile --ping-before-scan --method-args --retries -v`
+- `-t` dan `-M` dipaksa maks 10
+- `-o` dibuang; aplikasi menambah `-o <path>.json` sendiri
+- `-m` / `-x` divalidasi ke 134 modul asli; wildcard `*_vuln` dan `*_brute` diizinkan
+- modul raw socket (`icmp_scan`) tidak ditawarkan di UI dan ditolak validator
+
+### Mode thread
+
+`scan_target_group()` dipanggil di `threading.Thread` (bukan `multiprocessing`, karena Android
+tidak punya `sem_open`). `-t`/`-M` maks 10.
+
+---
+
+## 5. Fitur layar
+
+- **Splash Matrix** — hujan karakter katakana/angka/simbol di Canvas Compose (bukan gambar/video),
+  "NETTACKER" diketik per huruf, loading bar, 2–4 detik, tap untuk lewati, versi statis bila
+  animasi sistem dikurangi.
+- **AI** — tulis bahasa alami → AI membalas JSON `{command, explanation, target}`; perintah
+  tampil di kartu terminal (hijau monospace, bisa diedit), tombol **Jalankan** / **Salin**;
+  log real-time + **Stop**; hasil JSON (maks 8000 char) dijelaskan AI dalam Bahasa Indonesia;
+  follow-up dalam chat yang sama (riwayat 10 pesan terakhir).
+- **Manual** — form target + checkbox 134 modul + tombol Scan; terminal bebas dengan validasi
+  yang sama; riwayat perintah bisa dipanggil ulang.
+- **Riwayat** — daftar scan (waktu, target, perintah, jumlah temuan), detail + penjelasan AI,
+  hapus satu / semua.
+- **Pengaturan** — BYOK: preset NVIDIA NIM / OpenRouter / Cloudflare / Groq / Kustom, Base URL
+  bebas edit, API Key tersembunyi + toggle, **Fetch Model** (`GET {Base URL}/models`, dropdown
+  searchable), **Tes Koneksi**, model manual, threads 1–10, timeout, bahasa penjelasan,
+  hapus semua data, Tentang (versi Nettacker 0.4.1, versi app 1.0.0, Apache 2.0, link repo).
+  API key disimpan di `EncryptedSharedPreferences` (Android Keystore), tidak di-log.
+  Error dibedakan: 401 key salah, 404 URL/model, 429 kuota, timeout, offline.
+
+---
+
+## 6. Modul yang didukung
+
+**134 modul** dari paket `nettacker 0.4.1` (lihat `app/src/main/assets/nettacker_manual.txt`
+bagian `== MODUL ==` untuk daftar lengkap + deskripsi satu baris). Ringkasan jenis:
+
+- `*_vuln` — deteksi kerentanan web/CVE (mis. `clickjacking_vuln`, `apache_cve_2021_41773_vuln`,
+  `citrix_cve_2023_4966_vuln`, `log4j_vuln`, `xss_vuln`, `sqli_vuln`, …)
+- `*_scan` — information gathering (mis. `port_scan`, `admin_scan`, `cms_scan`, …)
+- `*_brute` — brute force login (ftp, ftps, pop3, pop3s, smb, smtp, smtps, ssh, telnet)
+
+Modul **tidak** ditawarkan: `icmp_scan` (raw socket, butuh izin/root).
+
+---
+
+## 7. Batasan yang diketahui
+
+1. **Hanya arm64-v8a** — tidak jalan di x86_64 emulator atau armv7.
+2. **apsw / uvloop / ipaddr** adalah wheel placeholder metadata-only: apsw tidak tersedia di
+   Android (Nettacker otomatis fallback ke SQLAlchemy), uvloop diganti shim `uvloop.py`,
+   ipaddr tidak dipakai Nettacker.
+3. **pyOpenSSL 24.3.0 + cryptography 42.0.8** (bukan 23.x) — Nettacker hanya memakai
+   `crypto.load_certificate(FILETYPE_PEM, cert)`; API itu ada di 24.x.
+4. **paramiko 3.5.1 dengan bcrypt 3.1.7** — hanya `bcrypt.kdf` yang dipakai; parameter sama.
+5. **impacket 0.11.0** dibangun dari sdist (pure-python), bukan wheel resmi.
+6. **multiprocessing tidak dipakai** — scan berjalan di thread; `-t`/`-M` maks 10.
+7. `buildPython` di `app/build.gradle.kts` menunjuk path absolut `/workspace/.venv/bin/python`.
+8. `local.properties` (sdk.dir) dan `nettacker-src/` tidak di-commit.
+9. APK debug belum di-minify; ukuran ±61 MB karena berisi Python 3.11 + seluruh dependency.
+10. Tidak ada emulator/perangkat di workspace ini, jadi verifikasi runtime di perangkat belum
+    dilakukan — verifikasi yang ada: `./gradlew assembleDebug` sukses, isi APK diperiksa,
+    dan jalur Nettacker desktop terbukti (bagian 1).
+
+---
+
+## 8. Lisensi & atribusi
+
+- OWASP Nettacker — Apache License 2.0, https://github.com/OWASP/Nettacker
+- Aplikasi ini bukan bagian resmi OWASP; "Nettacker Android" hanya pembungkus untuk Android.

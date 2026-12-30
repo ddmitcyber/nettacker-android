@@ -1,0 +1,143 @@
+   ______          __      _____ _____
+  / __ \ \        / /\    / ____|  __ \
+ | |  | \ \  /\  / /  \  | (___ | |__) |
+ | |  | |\ \/  \/ / /\ \  \___ \|  ___/
+ | |__| | \  /\  / ____ \ ____) | |     Version 0.4.1
+  \____/   \/  \/_/    \_\_____/|_|     QUIN
+                          _   _      _   _             _
+                         | \ | |    | | | |           | |
+  github.com/OWASP       |  \| | ___| |_| |_ __ _  ___| | _____ _ __
+  owasp.org              | . ` |/ _ \ __| __/ _` |/ __| |/ / _ \ '__|
+  z3r0d4y.com            | |\  |  __/ |_| || (_| | (__|   <  __/ |
+                         |_| \_|\___|\__|\__\__,_|\___|_|\_\___|_|
+
+[2026-12-30 17:08:37][+] Nettacker engine started ...
+[2026-12-30 17:08:38][+] 135 modules loaded ...
+[2026-12-30 17:08:40][+] loading all profiles... it might get some time!
+[2026-12-30 17:08:40][+] accela: accela_cve_2021_34370_vuln
+[2026-12-30 17:08:40][+] adobe: adobe_aem_lastpatcheddate_scan, adobe_coldfusion_cve_2023_26360_vuln, adobe_coldfusion_cve_2026_48282_vuln
+[2026-12-30 17:08:40][+] aiohttp: aiohttp_cve_2024_23334_vuln
+[2026-12-30 17:08:40][+] apache: apache_cve_2021_41773_vuln, apache_cve_2021_42013_vuln, apache_ofbiz_cve_2024_38856_vuln
+[2026-12-30 17:08:40][+] apache_ofbiz: apache_ofbiz_cve_2024_38856_vuln
+[2026-12-30 17:08:40][+] apache_struts: apache_struts_vuln
+[2026-12-30 17:08:40][+] atlassian: confluence_cve_2023_22515_vuln, confluence_cve_2023_22527_vuln, confluence_version_scan
+[2026-12-30 17:08:40][+] aviatrix: aviatrix_cve_2021_40870_vuln
+[2026-12-30 17:08:40][+] backup: admin_scan, config_file_scan, confluence_version_scan, cups_version_scan, dir_scan, drupal_modules_scan, drupal_theme_scan, drupal_version_scan, http_redirect_scan, http_status_scan, joomla_template_scan, joomla_user_enum_scan, joomla_version_scan, pma_scan, viewdns_reverse_iplookup_scan, waf_scan, web_technologies_scan, wordpress_version_scan, wp_plugin_scan, wp_theme_scan, wp_timethumbs_scan
+[2026-12-30 17:08:40][+] brute: ftp_brute, ftps_brute, pop3_brute, pop3s_brute, smb_brute, smtp_brute, smtps_brute, ssh_brute, telnet_brute
+[2026-12-30 17:08:40][+] brute_force: smb_brute
+[2026-12-30 17:08:40][+] cisa_kev: adobe_coldfusion_cve_2023_26360_vuln, adobe_coldfusion_cve_2026_48282_vuln, apache_cve_2021_41773_vuln, apache_cve_2021_42013_vuln, apache_ofbiz_cve_2024_38856_vuln, aviatrix_cve_2021_40870_vuln, cisco_hyperflex_cve_2021_1497_vuln, citrix_cve_2019_19781_vuln, citrix_cve_2023_4966_vuln, crushftp_cve_2025_31161_vuln, f5_cve_2020_5902_vuln, forgerock_am_cve_2021_35464_vuln, geoserver_cve_2024_36401_vuln, grafana_cve_2021_43798_vuln, ivanti_epmm_cve_2023_35082_vuln, ivanti_ics_cve_2023_46805_vuln, joomla_cve_2023_23752_vuln, langflow_cve_2025_3248_vuln, log4j_cve_2021_44228_vuln, metabase_cve_2026_72898_vuln, meteobridge_cve_2025_4008_vuln, msexchange_cve_2021_26855_vuln, msexchange_cve_2021_34473_vuln, nextjs_cve_2025_55182_vuln, omigod_cve_2021_38647_vuln, paloalto_globalprotect_cve_2025_0133_vuln, paloalto_panos_cve_2025_0108_vuln, smartermail_cve_2026_24423_vuln, sonicwall_sslvpn_cve_2024_53704_vuln, teamcity_cve_2024_27198_vuln, vbulletin_cve_2019_16759_vuln, vite_cve_2025_31125_vuln, wordpress_core_cve_2026_63030_vuln, zoho_cve_2021_40539_vuln
+[2026-12-30 17:08:40][+] cisco: cisco_hyperflex_cve_2021_1497_vuln
+[2026-12-30 17:08:40][+] citrix: citrix_cve_2019_19781_vuln, citrix_cve_2023_24488_vuln, citrix_cve_2023_4966_vuln, citrix_lastpatcheddate_scan
+[2026-12-30 17:08:40][+] cloudron: cloudron_cve_2021_40868_vuln
+[2026-12-30 17:08:40][+] coldfusion: adobe_coldfusion_cve_2023_26360_vuln, adobe_coldfusion_cve_2026_48282_vuln
+[2026-12-30 17:08:40][+] confluence: confluence_cve_2023_22515_vuln, confluence_cve_2023_22527_vuln, confluence_version_scan
+[2026-12-30 17:08:40][+] critical_severity: adobe_coldfusion_cve_2023_26360_vuln, adobe_coldfusion_cve_2026_48282_vuln, apache_cve_2021_41773_vuln, apache_cve_2021_42013_vuln, apache_ofbiz_cve_2024_38856_vuln, aviatrix_cve_2021_40870_vuln, confluence_cve_2023_22515_vuln, confluence_cve_2023_22527_vuln, f5_cve_2020_5902_vuln, forgerock_am_cve_2021_35464_vuln, geoserver_cve_2024_36401_vuln, grafana_cve_2021_43798_vuln, langflow_cve_2025_3248_vuln, log4j_cve_2021_44228_vuln, majordomo_rce_cve_2026_27174_vuln, memos_cve_2025_22952_ssrf_vuln, metabase_cve_2026_72898_vuln, msexchange_cve_2021_26855_vuln, msexchange_cve_2021_34473_vuln, nextjs_cve_2025_55182_vuln, nginx_ui_cve_2026_33032_vuln, omigod_cve_2021_38647_vuln, prestashop_cve_2021_37538_vuln, smartermail_cve_2026_24423_vuln, teamcity_cve_2024_27198_vuln, tieline_cve_2021_35336_vuln, vbulletin_cve_2019_16759_vuln, wordpress_core_cve_2026_63030_vuln, wp_plugin_cve_2023_6875_vuln, xdebug_rce_vuln, zoho_cve_2021_40539_vuln
+[2026-12-30 17:08:40][+] crushftp: crushftp_cve_2025_31161_vuln, crushftp_lastpatcheddate_scan
+[2026-12-30 17:08:40][+] csp: content_security_policy_vuln
+[2026-12-30 17:08:40][+] cve: accela_cve_2021_34370_vuln, adobe_coldfusion_cve_2023_26360_vuln, adobe_coldfusion_cve_2026_48282_vuln, aiohttp_cve_2024_23334_vuln, apache_cve_2021_41773_vuln, apache_cve_2021_42013_vuln, apache_ofbiz_cve_2024_38856_vuln, aviatrix_cve_2021_40870_vuln, cisco_hyperflex_cve_2021_1497_vuln, citrix_cve_2019_19781_vuln, citrix_cve_2023_24488_vuln, citrix_cve_2023_4966_vuln, cloudron_cve_2021_40868_vuln, confluence_cve_2023_22515_vuln, confluence_cve_2023_22527_vuln, crushftp_cve_2025_31161_vuln, cyberoam_netgenie_cve_2021_38702_vuln, exponent_cms_cve_2021_38751_vuln, f5_cve_2020_5902_vuln, forgerock_am_cve_2021_35464_vuln, galera_webtemp_cve_2021_40960_vuln, geoserver_cve_2024_36401_vuln, grafana_cve_2021_43798_vuln, gurock_testrail_cve_2021_40875_vuln, hoteldruid_cve_2021-37833_vuln, ivanti_epmm_cve_2023_35082_vuln, ivanti_ics_cve_2023_46805_vuln, joomla_cve_2023_23752_vuln, justwirting_cve_2021_41878_vuln, langflow_cve_2025_3248_vuln, log4j_cve_2021_44228_vuln, majordomo_rce_cve_2026_27174_vuln, maxsite_cms_cve_2021_35265_vuln, memos_cve_2025_22952_ssrf_vuln, metabase_cve_2026_72898_vuln, meteobridge_cve_2025_4008_vuln, msexchange_cve_2021_26855_vuln, msexchange_cve_2021_34473_vuln, nextjs_cve_2025_55182_vuln, nexus_cve_2024_4956_vuln, nginx_ui_cve_2026_33032_vuln, novnc_cve_2021_3654_vuln, omigod_cve_2021_38647_vuln, paloalto_globalprotect_cve_2025_0133_vuln, paloalto_panos_cve_2025_0108_vuln, payara_cve_2021_41381_vuln, phpinfo_cve_2021_37704_vuln, placeos_cve_2021_41826_vuln, prestashop_cve_2021_37538_vuln, puneethreddyhc_sqli_cve_2021_41648_vuln, puneethreddyhc_sqli_cve_2021_41649_vuln, qsan_storage_xss_cve_2021_37216_vuln, siyuan_cve_2026_34605_vuln, smartermail_cve_2026_24423_vuln, sonicwall_sslvpn_cve_2024_53704_vuln, teamcity_cve_2024_27198_vuln, tieline_cve_2021_35336_vuln, tjws_cve_2021_37573_vuln, vbulletin_cve_2019_16759_vuln, vite_cve_2025_31125_vuln, wordpress_core_cve_2026_63030_vuln, wp_plugin_cve_2021_38314_vuln, wp_plugin_cve_2021_39316_vuln, wp_plugin_cve_2021_39320_vuln, wp_plugin_cve_2023_47668_vuln, wp_plugin_cve_2023_6875_vuln, zoho_cve_2021_40539_vuln
+[2026-12-30 17:08:40][+] cve2019: citrix_cve_2019_19781_vuln, vbulletin_cve_2019_16759_vuln
+[2026-12-30 17:08:40][+] cve2020: f5_cve_2020_5902_vuln
+[2026-12-30 17:08:40][+] cve2021: accela_cve_2021_34370_vuln, apache_cve_2021_41773_vuln, apache_cve_2021_42013_vuln, aviatrix_cve_2021_40870_vuln, cisco_hyperflex_cve_2021_1497_vuln, cloudron_cve_2021_40868_vuln, cyberoam_netgenie_cve_2021_38702_vuln, exponent_cms_cve_2021_38751_vuln, forgerock_am_cve_2021_35464_vuln, galera_webtemp_cve_2021_40960_vuln, grafana_cve_2021_43798_vuln, gurock_testrail_cve_2021_40875_vuln, hoteldruid_cve_2021-37833_vuln, justwirting_cve_2021_41878_vuln, log4j_cve_2021_44228_vuln, maxsite_cms_cve_2021_35265_vuln, msexchange_cve_2021_26855_vuln, msexchange_cve_2021_34473_vuln, novnc_cve_2021_3654_vuln, omigod_cve_2021_38647_vuln, payara_cve_2021_41381_vuln, phpinfo_cve_2021_37704_vuln, placeos_cve_2021_41826_vuln, prestashop_cve_2021_37538_vuln, puneethreddyhc_sqli_cve_2021_41648_vuln, puneethreddyhc_sqli_cve_2021_41649_vuln, qsan_storage_xss_cve_2021_37216_vuln, tieline_cve_2021_35336_vuln, tjws_cve_2021_37573_vuln, wp_plugin_cve_2021_38314_vuln, wp_plugin_cve_2021_39316_vuln, wp_plugin_cve_2021_39320_vuln, zoho_cve_2021_40539_vuln
+[2026-12-30 17:08:40][+] cve2023: adobe_coldfusion_cve_2023_26360_vuln, citrix_cve_2023_24488_vuln, citrix_cve_2023_4966_vuln, confluence_cve_2023_22515_vuln, confluence_cve_2023_22527_vuln, ivanti_epmm_cve_2023_35082_vuln, ivanti_ics_cve_2023_46805_vuln, joomla_cve_2023_23752_vuln, wp_plugin_cve_2023_47668_vuln, wp_plugin_cve_2023_6875_vuln
+[2026-12-30 17:08:40][+] cve2024: aiohttp_cve_2024_23334_vuln, apache_ofbiz_cve_2024_38856_vuln, geoserver_cve_2024_36401_vuln, nexus_cve_2024_4956_vuln, sonicwall_sslvpn_cve_2024_53704_vuln, teamcity_cve_2024_27198_vuln
+[2026-12-30 17:08:40][+] cve2025: crushftp_cve_2025_31161_vuln, langflow_cve_2025_3248_vuln, memos_cve_2025_22952_ssrf_vuln, meteobridge_cve_2025_4008_vuln, nextjs_cve_2025_55182_vuln, paloalto_globalprotect_cve_2025_0133_vuln, paloalto_panos_cve_2025_0108_vuln, vite_cve_2025_31125_vuln
+[2026-12-30 17:08:40][+] cve2026: adobe_coldfusion_cve_2026_48282_vuln, majordomo_rce_cve_2026_27174_vuln, metabase_cve_2026_72898_vuln, nginx_ui_cve_2026_33032_vuln, siyuan_cve_2026_34605_vuln, smartermail_cve_2026_24423_vuln, wordpress_core_cve_2026_63030_vuln
+[2026-12-30 17:08:40][+] cyberoam: cyberoam_netgenie_cve_2021_38702_vuln
+[2026-12-30 17:08:40][+] drupal: cups_version_scan, drupal_modules_scan, drupal_theme_scan, drupal_version_scan
+[2026-12-30 17:08:40][+] exponent_cms: exponent_cms_cve_2021_38751_vuln
+[2026-12-30 17:08:40][+] exposure: phpinfo_cve_2021_37704_vuln
+[2026-12-30 17:08:40][+] f5: f5_cve_2020_5902_vuln
+[2026-12-30 17:08:40][+] forgerock_am: forgerock_am_cve_2021_35464_vuln
+[2026-12-30 17:08:40][+] ftp: ftp_brute, ftps_brute
+[2026-12-30 17:08:40][+] galera: galera_webtemp_cve_2021_40960_vuln
+[2026-12-30 17:08:40][+] geoserver: geoserver_cve_2024_36401_vuln
+[2026-12-30 17:08:40][+] globalprotect: paloalto_globalprotect_cve_2025_0133_vuln
+[2026-12-30 17:08:40][+] grafana: grafana_cve_2021_43798_vuln
+[2026-12-30 17:08:40][+] graphql: graphql_vuln
+[2026-12-30 17:08:40][+] gurock: gurock_testrail_cve_2021_40875_vuln
+[2026-12-30 17:08:40][+] gurock_testrail: gurock_testrail_cve_2021_40875_vuln
+[2026-12-30 17:08:40][+] high_severity: aiohttp_cve_2024_23334_vuln, cisco_hyperflex_cve_2021_1497_vuln, citrix_cve_2019_19781_vuln, citrix_cve_2023_4966_vuln, crushftp_cve_2025_31161_vuln, galera_webtemp_cve_2021_40960_vuln, ivanti_epmm_cve_2023_35082_vuln, ivanti_ics_cve_2023_46805_vuln, meteobridge_cve_2025_4008_vuln, nexus_cve_2024_4956_vuln, paloalto_panos_cve_2025_0108_vuln, puneethreddyhc_sqli_cve_2021_41648_vuln, puneethreddyhc_sqli_cve_2021_41649_vuln, sonicwall_sslvpn_cve_2024_53704_vuln, vite_cve_2025_31125_vuln, wp_plugin_cve_2021_38314_vuln, wp_plugin_cve_2021_39316_vuln
+[2026-12-30 17:08:40][+] hoteldruid: hoteldruid_cve_2021-37833_vuln
+[2026-12-30 17:08:40][+] http: accela_cve_2021_34370_vuln, admin_scan, adobe_aem_lastpatcheddate_scan, adobe_coldfusion_cve_2023_26360_vuln, adobe_coldfusion_cve_2026_48282_vuln, aiohttp_cve_2024_23334_vuln, apache_cve_2021_41773_vuln, apache_cve_2021_42013_vuln, apache_ofbiz_cve_2024_38856_vuln, apache_struts_vuln, aviatrix_cve_2021_40870_vuln, cisco_hyperflex_cve_2021_1497_vuln, citrix_cve_2019_19781_vuln, citrix_cve_2023_24488_vuln, citrix_cve_2023_4966_vuln, citrix_lastpatcheddate_scan, clickjacking_vuln, cloudron_cve_2021_40868_vuln, config_file_scan, confluence_cve_2023_22515_vuln, confluence_cve_2023_22527_vuln, confluence_version_scan, content_security_policy_vuln, content_type_options_vuln, crushftp_cve_2025_31161_vuln, crushftp_lastpatcheddate_scan, cups_version_scan, cyberoam_netgenie_cve_2021_38702_vuln, dir_scan, drupal_modules_scan, drupal_theme_scan, drupal_version_scan, exponent_cms_cve_2021_38751_vuln, f5_cve_2020_5902_vuln, forgerock_am_cve_2021_35464_vuln, galera_webtemp_cve_2021_40960_vuln, geoserver_cve_2024_36401_vuln, grafana_cve_2021_43798_vuln, graphql_vuln, gurock_testrail_cve_2021_40875_vuln, hoteldruid_cve_2021-37833_vuln, http_cookie_vuln, http_cors_vuln, http_html_title_scan, http_options_enabled_vuln, http_redirect_scan, http_status_scan, ivanti_csa_lastpatcheddate_scan, ivanti_epmm_cve_2023_35082_vuln, ivanti_epmm_lastpatcheddate_scan, ivanti_ics_cve_2023_46805_vuln, ivanti_ics_lastpatcheddate_scan, ivanti_vtm_version_scan, jenkins_version_scan, joomla_cve_2023_23752_vuln, joomla_template_scan, joomla_user_enum_scan, joomla_version_scan, justwirting_cve_2021_41878_vuln, langflow_cve_2025_3248_vuln, log4j_cve_2021_44228_vuln, majordomo_rce_cve_2026_27174_vuln, maxsite_cms_cve_2021_35265_vuln, memos_cve_2025_22952_ssrf_vuln, metabase_cve_2026_72898_vuln, meteobridge_cve_2025_4008_vuln, moveit_version_scan, msexchange_cve_2021_26855_vuln, msexchange_cve_2021_34473_vuln, nextjs_cve_2025_55182_vuln, nexus_cve_2024_4956_vuln, nginx_ui_cve_2026_33032_vuln, novnc_cve_2021_3654_vuln, omigod_cve_2021_38647_vuln, paloalto_globalprotect_cve_2025_0133_vuln, paloalto_panos_cve_2025_0108_vuln, payara_cve_2021_41381_vuln, phpinfo_cve_2021_37704_vuln, placeos_cve_2021_41826_vuln, pma_scan, port_scan, prestashop_cve_2021_37538_vuln, puneethreddyhc_sqli_cve_2021_41648_vuln, puneethreddyhc_sqli_cve_2021_41649_vuln, qsan_storage_xss_cve_2021_37216_vuln, server_version_vuln, siyuan_cve_2026_34605_vuln, smartermail_cve_2026_24423_vuln, smartermail_version_scan, sonicwall_sslvpn_cve_2024_53704_vuln, strict_transport_security_vuln, subdomain_takeover_vuln, teamcity_cve_2024_27198_vuln, tieline_cve_2021_35336_vuln, tjws_cve_2021_37573_vuln, vbulletin_cve_2019_16759_vuln, viewdns_reverse_iplookup_scan, vite_cve_2025_31125_vuln, waf_scan, web_technologies_scan, wordpress_core_cve_2026_63030_vuln, wordpress_version_scan, wp_plugin_cve_2021_38314_vuln, wp_plugin_cve_2021_39316_vuln, wp_plugin_cve_2021_39320_vuln, wp_plugin_cve_2023_47668_vuln, wp_plugin_cve_2023_6875_vuln, wp_plugin_scan, wp_theme_scan, wp_timethumbs_scan, wp_xmlrpc_bruteforce_vuln, wp_xmlrpc_dos_vuln, wp_xmlrpc_pingback_vuln, x_powered_by_vuln, x_xss_protection_vuln, xdebug_rce_vuln, zoho_cve_2021_40539_vuln
+[2026-12-30 17:08:40][+] hyperflex: cisco_hyperflex_cve_2021_1497_vuln
+[2026-12-30 17:08:40][+] info: icmp_scan, port_scan, smartermail_version_scan, subdomain_scan
+[2026-12-30 17:08:40][+] info_severity: jenkins_version_scan
+[2026-12-30 17:08:40][+] ivanti: ivanti_csa_lastpatcheddate_scan, ivanti_epmm_cve_2023_35082_vuln, ivanti_epmm_lastpatcheddate_scan, ivanti_ics_cve_2023_46805_vuln, ivanti_ics_lastpatcheddate_scan, ivanti_vtm_version_scan
+[2026-12-30 17:08:40][+] ivanti_connect_secure: ivanti_ics_cve_2023_46805_vuln
+[2026-12-30 17:08:40][+] ivanti_epmm: ivanti_epmm_cve_2023_35082_vuln
+[2026-12-30 17:08:40][+] ivanti_ics: ivanti_ics_cve_2023_46805_vuln
+[2026-12-30 17:08:40][+] jenkins: jenkins_version_scan
+[2026-12-30 17:08:40][+] jetbrains: teamcity_cve_2024_27198_vuln
+[2026-12-30 17:08:40][+] joomla: joomla_cve_2023_23752_vuln, joomla_template_scan, joomla_user_enum_scan, joomla_version_scan
+[2026-12-30 17:08:40][+] justwriting: justwirting_cve_2021_41878_vuln
+[2026-12-30 17:08:40][+] langflow: langflow_cve_2025_3248_vuln
+[2026-12-30 17:08:40][+] lfi: apache_cve_2021_41773_vuln, apache_cve_2021_42013_vuln, galera_webtemp_cve_2021_40960_vuln, grafana_cve_2021_43798_vuln, payara_cve_2021_41381_vuln, wp_plugin_cve_2021_39316_vuln
+[2026-12-30 17:08:40][+] log4j: log4j_cve_2021_44228_vuln
+[2026-12-30 17:08:40][+] low_severity: admin_scan, adobe_aem_lastpatcheddate_scan, apache_struts_vuln, citrix_lastpatcheddate_scan, config_file_scan, confluence_version_scan, content_security_policy_vuln, content_type_options_vuln, crushftp_lastpatcheddate_scan, cups_version_scan, dir_scan, drupal_modules_scan, drupal_theme_scan, drupal_version_scan, graphql_vuln, http_cookie_vuln, http_cors_vuln, http_html_title_scan, http_options_enabled_vuln, http_redirect_scan, http_status_scan, icmp_scan, ivanti_csa_lastpatcheddate_scan, ivanti_epmm_lastpatcheddate_scan, ivanti_ics_lastpatcheddate_scan, ivanti_vtm_version_scan, joomla_template_scan, joomla_user_enum_scan, joomla_version_scan, moveit_version_scan, novnc_cve_2021_3654_vuln, placeos_cve_2021_41826_vuln, pma_scan, port_scan, server_version_vuln, strict_transport_security_vuln, subdomain_scan, viewdns_reverse_iplookup_scan, waf_scan, web_technologies_scan, wordpress_version_scan, wp_plugin_scan, wp_theme_scan, wp_timethumbs_scan, wp_xmlrpc_bruteforce_vuln, x_powered_by_vuln, x_xss_protection_vuln
+[2026-12-30 17:08:40][+] majordomo: majordomo_rce_cve_2026_27174_vuln
+[2026-12-30 17:08:40][+] maxsite: maxsite_cms_cve_2021_35265_vuln
+[2026-12-30 17:08:40][+] mcp: nginx_ui_cve_2026_33032_vuln
+[2026-12-30 17:08:40][+] medium_severity: accela_cve_2021_34370_vuln, citrix_cve_2023_24488_vuln, clickjacking_vuln, cloudron_cve_2021_40868_vuln, cyberoam_netgenie_cve_2021_38702_vuln, exponent_cms_cve_2021_38751_vuln, gurock_testrail_cve_2021_40875_vuln, hoteldruid_cve_2021-37833_vuln, joomla_cve_2023_23752_vuln, justwirting_cve_2021_41878_vuln, maxsite_cms_cve_2021_35265_vuln, paloalto_globalprotect_cve_2025_0133_vuln, payara_cve_2021_41381_vuln, phpinfo_cve_2021_37704_vuln, qsan_storage_xss_cve_2021_37216_vuln, subdomain_takeover_vuln, tjws_cve_2021_37573_vuln, wp_plugin_cve_2021_39320_vuln, wp_plugin_cve_2023_47668_vuln
+[2026-12-30 17:08:40][+] memos: memos_cve_2025_22952_ssrf_vuln
+[2026-12-30 17:08:40][+] metabase: metabase_cve_2026_72898_vuln
+[2026-12-30 17:08:40][+] meteobridge: meteobridge_cve_2025_4008_vuln
+[2026-12-30 17:08:40][+] moveit: moveit_version_scan
+[2026-12-30 17:08:40][+] msexchange: msexchange_cve_2021_26855_vuln, msexchange_cve_2021_34473_vuln
+[2026-12-30 17:08:40][+] netgenie: cyberoam_netgenie_cve_2021_38702_vuln
+[2026-12-30 17:08:40][+] nextjs: nextjs_cve_2025_55182_vuln
+[2026-12-30 17:08:40][+] nexus: nexus_cve_2024_4956_vuln
+[2026-12-30 17:08:40][+] nginx_ui: nginx_ui_cve_2026_33032_vuln
+[2026-12-30 17:08:40][+] novnc: novnc_cve_2021_3654_vuln
+[2026-12-30 17:08:40][+] omigod: omigod_cve_2021_38647_vuln
+[2026-12-30 17:08:40][+] open_redirect: accela_cve_2021_34370_vuln, novnc_cve_2021_3654_vuln, placeos_cve_2021_41826_vuln
+[2026-12-30 17:08:40][+] openam: forgerock_am_cve_2021_35464_vuln
+[2026-12-30 17:08:40][+] paloalto: paloalto_globalprotect_cve_2025_0133_vuln, paloalto_panos_cve_2025_0108_vuln
+[2026-12-30 17:08:40][+] paloalto_globalprotect: paloalto_globalprotect_cve_2025_0133_vuln
+[2026-12-30 17:08:40][+] paloalto_panos: paloalto_panos_cve_2025_0108_vuln
+[2026-12-30 17:08:40][+] panos: paloalto_globalprotect_cve_2025_0133_vuln, paloalto_panos_cve_2025_0108_vuln
+[2026-12-30 17:08:40][+] path_traversal: apache_cve_2021_41773_vuln, apache_cve_2021_42013_vuln
+[2026-12-30 17:08:40][+] payara: payara_cve_2021_41381_vuln
+[2026-12-30 17:08:40][+] phpfastcache: phpinfo_cve_2021_37704_vuln
+[2026-12-30 17:08:40][+] placeos: placeos_cve_2021_41826_vuln
+[2026-12-30 17:08:40][+] pop3: pop3_brute, pop3s_brute
+[2026-12-30 17:08:40][+] prestashop: prestashop_cve_2021_37538_vuln
+[2026-12-30 17:08:40][+] qsan: qsan_storage_xss_cve_2021_37216_vuln
+[2026-12-30 17:08:40][+] rce: aviatrix_cve_2021_40870_vuln, forgerock_am_cve_2021_35464_vuln, langflow_cve_2025_3248_vuln, log4j_cve_2021_44228_vuln, majordomo_rce_cve_2026_27174_vuln, meteobridge_cve_2025_4008_vuln, msexchange_cve_2021_34473_vuln, nextjs_cve_2025_55182_vuln, omigod_cve_2021_38647_vuln, xdebug_rce_vuln, zoho_cve_2021_40539_vuln
+[2026-12-30 17:08:40][+] react2shell: nextjs_cve_2025_55182_vuln
+[2026-12-30 17:08:40][+] reactjs: nextjs_cve_2025_55182_vuln
+[2026-12-30 17:08:40][+] redux: wp_plugin_cve_2021_38314_vuln
+[2026-12-30 17:08:40][+] reverse_lookup: viewdns_reverse_iplookup_scan
+[2026-12-30 17:08:40][+] router: cyberoam_netgenie_cve_2021_38702_vuln
+[2026-12-30 17:08:40][+] scan: admin_scan, adobe_aem_lastpatcheddate_scan, citrix_lastpatcheddate_scan, config_file_scan, confluence_version_scan, crushftp_lastpatcheddate_scan, cups_version_scan, dir_scan, drupal_modules_scan, drupal_theme_scan, drupal_version_scan, http_html_title_scan, http_redirect_scan, http_status_scan, icmp_scan, ivanti_csa_lastpatcheddate_scan, ivanti_epmm_lastpatcheddate_scan, ivanti_ics_lastpatcheddate_scan, ivanti_vtm_version_scan, jenkins_version_scan, joomla_template_scan, joomla_user_enum_scan, joomla_version_scan, moveit_version_scan, pma_scan, port_scan, smartermail_version_scan, ssl_expiring_certificate_scan, subdomain_scan, viewdns_reverse_iplookup_scan, waf_scan, web_technologies_scan, wordpress_version_scan, wp_plugin_scan, wp_theme_scan, wp_timethumbs_scan
+[2026-12-30 17:08:40][+] siyuan: siyuan_cve_2026_34605_vuln
+[2026-12-30 17:08:40][+] smartermail: smartermail_cve_2026_24423_vuln, smartermail_version_scan
+[2026-12-30 17:08:40][+] smartertools: smartermail_cve_2026_24423_vuln, smartermail_version_scan
+[2026-12-30 17:08:40][+] smb: smb_brute
+[2026-12-30 17:08:40][+] smtp: smtp_brute, smtps_brute
+[2026-12-30 17:08:40][+] sonicwall: sonicwall_sslvpn_cve_2024_53704_vuln
+[2026-12-30 17:08:40][+] sqli: metabase_cve_2026_72898_vuln, prestashop_cve_2021_37538_vuln, puneethreddyhc_sqli_cve_2021_41648_vuln, puneethreddyhc_sqli_cve_2021_41649_vuln
+[2026-12-30 17:08:40][+] ssh: ssh_brute
+[2026-12-30 17:08:40][+] ssl: ssl_certificate_weak_signature_vuln, ssl_expired_certificate_vuln, ssl_expiring_certificate_scan, ssl_self_signed_certificate_vuln, ssl_weak_cipher_vuln, ssl_weak_version_vuln
+[2026-12-30 17:08:40][+] ssrf: memos_cve_2025_22952_ssrf_vuln
+[2026-12-30 17:08:40][+] takeover: subdomain_takeover_vuln
+[2026-12-30 17:08:40][+] teamcity: teamcity_cve_2024_27198_vuln
+[2026-12-30 17:08:40][+] telnet: telnet_brute
+[2026-12-30 17:08:40][+] tieline: tieline_cve_2021_35336_vuln
+[2026-12-30 17:08:40][+] tjws: tjws_cve_2021_37573_vuln
+[2026-12-30 17:08:40][+] unauth: nginx_ui_cve_2026_33032_vuln
+[2026-12-30 17:08:40][+] unauthenticated: majordomo_rce_cve_2026_27174_vuln
+[2026-12-30 17:08:40][+] vbulletin: vbulletin_cve_2019_16759_vuln
+[2026-12-30 17:08:40][+] vite: vite_cve_2025_31125_vuln
+[2026-12-30 17:08:40][+] vuln: accela_cve_2021_34370_vuln, adobe_coldfusion_cve_2023_26360_vuln, adobe_coldfusion_cve_2026_48282_vuln, aiohttp_cve_2024_23334_vuln, apache_cve_2021_41773_vuln, apache_cve_2021_42013_vuln, apache_ofbiz_cve_2024_38856_vuln, apache_struts_vuln, aviatrix_cve_2021_40870_vuln, cisco_hyperflex_cve_2021_1497_vuln, citrix_cve_2019_19781_vuln, citrix_cve_2023_24488_vuln, citrix_cve_2023_4966_vuln, clickjacking_vuln, cloudron_cve_2021_40868_vuln, confluence_cve_2023_22515_vuln, confluence_cve_2023_22527_vuln, content_security_policy_vuln, content_type_options_vuln, crushftp_cve_2025_31161_vuln, cyberoam_netgenie_cve_2021_38702_vuln, exponent_cms_cve_2021_38751_vuln, f5_cve_2020_5902_vuln, forgerock_am_cve_2021_35464_vuln, galera_webtemp_cve_2021_40960_vuln, geoserver_cve_2024_36401_vuln, grafana_cve_2021_43798_vuln, graphql_vuln, gurock_testrail_cve_2021_40875_vuln, hoteldruid_cve_2021-37833_vuln, http_cookie_vuln, http_cors_vuln, http_options_enabled_vuln, ivanti_epmm_cve_2023_35082_vuln, ivanti_ics_cve_2023_46805_vuln, joomla_cve_2023_23752_vuln, justwirting_cve_2021_41878_vuln, langflow_cve_2025_3248_vuln, log4j_cve_2021_44228_vuln, majordomo_rce_cve_2026_27174_vuln, maxsite_cms_cve_2021_35265_vuln, memos_cve_2025_22952_ssrf_vuln, metabase_cve_2026_72898_vuln, meteobridge_cve_2025_4008_vuln, msexchange_cve_2021_26855_vuln, msexchange_cve_2021_34473_vuln, nextjs_cve_2025_55182_vuln, nexus_cve_2024_4956_vuln, nginx_ui_cve_2026_33032_vuln, novnc_cve_2021_3654_vuln, omigod_cve_2021_38647_vuln, paloalto_globalprotect_cve_2025_0133_vuln, paloalto_panos_cve_2025_0108_vuln, payara_cve_2021_41381_vuln, phpinfo_cve_2021_37704_vuln, placeos_cve_2021_41826_vuln, prestashop_cve_2021_37538_vuln, puneethreddyhc_sqli_cve_2021_41648_vuln, puneethreddyhc_sqli_cve_2021_41649_vuln, qsan_storage_xss_cve_2021_37216_vuln, server_version_vuln, siyuan_cve_2026_34605_vuln, smartermail_cve_2026_24423_vuln, sonicwall_sslvpn_cve_2024_53704_vuln, ssl_certificate_weak_signature_vuln, ssl_expired_certificate_vuln, ssl_self_signed_certificate_vuln, ssl_weak_cipher_vuln, ssl_weak_version_vuln, strict_transport_security_vuln, subdomain_takeover_vuln, teamcity_cve_2024_27198_vuln, tieline_cve_2021_35336_vuln, tjws_cve_2021_37573_vuln, vbulletin_cve_2019_16759_vuln, vite_cve_2025_31125_vuln, wordpress_core_cve_2026_63030_vuln, wp_plugin_cve_2021_38314_vuln, wp_plugin_cve_2021_39316_vuln, wp_plugin_cve_2021_39320_vuln, wp_plugin_cve_2023_47668_vuln, wp_plugin_cve_2023_6875_vuln, wp_xmlrpc_bruteforce_vuln, wp_xmlrpc_dos_vuln, wp_xmlrpc_pingback_vuln, x_powered_by_vuln, x_xss_protection_vuln, xdebug_rce_vuln, zoho_cve_2021_40539_vuln
+[2026-12-30 17:08:40][+] vulnerability: crushftp_cve_2025_31161_vuln, paloalto_globalprotect_cve_2025_0133_vuln
+[2026-12-30 17:08:40][+] waf: waf_scan
+[2026-12-30 17:08:40][+] wappalyzer: web_technologies_scan
+[2026-12-30 17:08:40][+] web: web_technologies_scan
+[2026-12-30 17:08:40][+] whatweb: web_technologies_scan
+[2026-12-30 17:08:40][+] wordpress: wordpress_core_cve_2026_63030_vuln, wordpress_version_scan, wp_plugin_cve_2021_38314_vuln, wp_plugin_cve_2021_39316_vuln, wp_plugin_cve_2021_39320_vuln, wp_plugin_cve_2023_47668_vuln, wp_plugin_cve_2023_6875_vuln, wp_plugin_scan, wp_theme_scan, wp_timethumbs_scan, wp_xmlrpc_bruteforce_vuln, wp_xmlrpc_dos_vuln, wp_xmlrpc_pingback_vuln
+[2026-12-30 17:08:40][+] wp_plugin: wp_plugin_cve_2021_38314_vuln, wp_plugin_cve_2021_39316_vuln, wp_plugin_cve_2021_39320_vuln, wp_plugin_cve_2023_6875_vuln
+[2026-12-30 17:08:40][+] wp_theme: wp_theme_scan
+[2026-12-30 17:08:40][+] wp_timethumbs: wp_timethumbs_scan
+[2026-12-30 17:08:40][+] xss: cloudron_cve_2021_40868_vuln, cyberoam_netgenie_cve_2021_38702_vuln, hoteldruid_cve_2021-37833_vuln, justwirting_cve_2021_41878_vuln, maxsite_cms_cve_2021_35265_vuln, qsan_storage_xss_cve_2021_37216_vuln, siyuan_cve_2026_34605_vuln, tjws_cve_2021_37573_vuln, wp_plugin_cve_2021_39320_vuln
+[2026-12-30 17:08:40][+] zoho: zoho_cve_2021_40539_vuln
+[2026-12-30 17:08:40][+] all: 

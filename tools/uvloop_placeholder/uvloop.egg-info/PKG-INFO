@@ -1,0 +1,5 @@
+Metadata-Version: 2.1
+Name: uvloop
+Version: 0.21.0
+Summary: Placeholder uvloop metadata package for Android (module provided by app/src/main/python/uvloop.py)
+Requires-Python: >=3.8

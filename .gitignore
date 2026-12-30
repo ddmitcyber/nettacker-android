@@ -1,0 +1,23 @@
+# Build & tooling
+.gradle/
+.kotlin/
+build/
+**/build/
+local.properties
+
+# Python build env / runtime data
+.venv/
+.nettacker/
+__pycache__/
+*.pyc
+
+# Nettacker source clone (fetched separately, see README)
+nettacker-src/
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+
+# Proof / logs from desktop runs (regenerate with README steps)
+docs/nettacker/proof/*.log
