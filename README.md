@@ -224,7 +224,7 @@ app/src/main/
 - `--ping-before-scan` tidak didukung: dibuang dari allowlist; pada perintah buatan AI opsi ini dihapus otomatis dan dicatat di log
 - `-t` dan `-M` dipaksa maks 10
 - `-o` dibuang; aplikasi menambah `-o <path>.json` sendiri
-- `-m` / `-x` divalidasi ke 134 modul asli; wildcard `*_vuln` dan `*_brute` diizinkan
+- `-m` / `-x` divalidasi ke 134 modul asli; pola wildcard (tanda bintang) ditolak, hanya nama modul eksplisit dipisah koma
 - modul raw socket (`icmp_scan`) tidak ditawarkan di UI dan ditolak validator
 
 ### Mode thread
@@ -265,12 +265,15 @@ tidak punya `sem_open`). `-t`/`-M` maks 10.
 ## 6. Modul yang didukung
 
 **134 modul** dari paket `nettacker 0.4.1` (lihat `app/src/main/assets/nettacker_manual.txt`
-bagian `== MODUL ==` untuk daftar lengkap + deskripsi satu baris). Ringkasan jenis:
+bagian `== MODUL ==` untuk daftar lengkap + deskripsi satu baris). Ringkasan jenis (nama
+modul eksplisit, tanpa pola wildcard):
 
-- `*_vuln` — deteksi kerentanan web/CVE (mis. `clickjacking_vuln`, `apache_cve_2021_41773_vuln`,
-  `citrix_cve_2023_4966_vuln`, `log4j_vuln`, `xss_vuln`, `sqli_vuln`, …)
-- `*_scan` — information gathering (mis. `port_scan`, `admin_scan`, `cms_scan`, …)
-- `*_brute` — brute force login (ftp, ftps, pop3, pop3s, smb, smtp, smtps, ssh, telnet)
+- berakhiran `_vuln` (89) — deteksi kerentanan web/CVE (mis. `clickjacking_vuln`,
+  `apache_cve_2021_41773_vuln`, `citrix_cve_2023_4966_vuln`, `log4j_cve_2021_44228_vuln`, …)
+- berakhiran `_scan` (36) — information gathering (mis. `port_scan`, `admin_scan`,
+  `web_technologies_scan`, …)
+- berakhiran `_brute` (9) — brute force login (`ftp_brute`, `ftps_brute`, `pop3_brute`,
+  `pop3s_brute`, `smb_brute`, `smtp_brute`, `smtps_brute`, `ssh_brute`, `telnet_brute`)
 
 Modul **tidak** ditawarkan: `icmp_scan` (raw socket, butuh izin/root).
 

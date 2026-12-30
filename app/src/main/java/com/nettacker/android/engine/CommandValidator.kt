@@ -49,9 +49,6 @@ object CommandValidator {
     /** Modul raw socket yang tidak boleh ditawarkan / dipakai. */
     val RAW_SOCKET_MODULES: Set<String> = setOf("icmp_scan", "icmp")
 
-    /** Wildcard yang diizinkan untuk -m / -x. */
-    private val ALLOWED_WILDCARDS = setOf("*_vuln", "*_brute")
-
     data class Parsed(
         val target: String,
         val modules: List<String>,
@@ -262,9 +259,9 @@ object CommandValidator {
         if (m in RAW_SOCKET_MODULES) {
             return "Modul raw socket '$m' tidak diizinkan di aplikasi ini."
         }
-        if (m == "*_vuln" || m == "*_brute") return null
         if (m.contains("*")) {
-            return "Wildcard '$m' tidak diizinkan untuk $flag (hanya *_vuln dan *_brute)."
+            return "Pola wildcard tidak didukung: '$m' di $flag. " +
+                "Tulis nama modul satu per satu dipisah koma, mis. -m port_scan,clickjacking_vuln."
         }
         if (m !in known) {
             return "Modul '$m' tidak ditemukan di daftar modul Nettacker."

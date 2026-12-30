@@ -132,6 +132,14 @@ class AiClient {
                 val content = msg?.get("content")?.jsonPrimitive?.contentOrNull
                     ?: choice["text"]?.jsonPrimitive?.contentOrNull
                     ?: throw AiError.Parse("Respons tidak berisi konten.")
+                val finishReason = choice["finish_reason"]?.jsonPrimitive?.contentOrNull
+                if (finishReason == "length") {
+                    // Jangan pernah pakai perintah yang terpotong: lebih baik gagal jelas.
+                    throw AiError.Parse(
+                        "Respons AI terpotong karena batas token (finish_reason=length). " +
+                            "Coba lagi atau gunakan model dengan batas output lebih besar."
+                    )
+                }
                 content
             }
         } catch (e: AiError) {

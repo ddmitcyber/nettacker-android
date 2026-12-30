@@ -182,9 +182,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             val thinking = ChatItem(id = System.nanoTime() + 1, role = "assistant", content = "", pending = true)
             _chat.update { it + thinking }
             try {
-                val system = AiPrompts.systemPrompt(ctx, s.aiLanguage)
+                val system = AiPrompts.systemPrompt(ctx, s.aiLanguage, knownModuleNames.toList())
                 val turns = listOf(ChatTurn("system", system), ChatTurn("user", text))
-                val raw = ai.chat(s, turns, maxTokens = 600, temperature = 0.0)
+                val raw = ai.chat(s, turns, maxTokens = 3000, temperature = 0.0)
                 val parsed = AiPrompts.parseTranslation(raw)
                 _chat.update { list ->
                     list.filterNot { it.id == thinking.id } + if (parsed == null) {
@@ -265,12 +265,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             val thinking = ChatItem(id = System.nanoTime() + 1, role = "assistant", content = "", pending = true)
             _chat.update { it + thinking }
             try {
-                val system = AiPrompts.systemPrompt(getApplication(), s.aiLanguage) + "\n\n" + AiPrompts.followUpPrompt(s.aiLanguage)
+                val system = AiPrompts.systemPrompt(getApplication(), s.aiLanguage, knownModuleNames.toList()) + "\n\n" + AiPrompts.followUpPrompt(s.aiLanguage)
                 val recent = _chat.value.filter { !it.pending && it.role != "system" }
                     .takeLast(10)
                     .map { c -> ChatTurn(c.role, if (c.role == "assistant") (c.explanation ?: c.content) else c.content) }
                 val turns = listOf(ChatTurn("system", system)) + recent
-                val raw = ai.chat(s, turns, maxTokens = 900, temperature = 0.3)
+                val raw = ai.chat(s, turns, maxTokens = 3000, temperature = 0.3)
                 _chat.update { list -> list.filterNot { it.id == thinking.id } + ChatItem(id = System.nanoTime(), role = "assistant", content = raw) }
                 persistChat(userItem)
             } catch (e: Throwable) {

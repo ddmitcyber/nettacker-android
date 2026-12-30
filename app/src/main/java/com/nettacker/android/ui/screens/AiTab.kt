@@ -199,8 +199,9 @@ fun AiTab(vm: AppViewModel, onOpenSettings: () -> Unit) {
                     focusedTextColor = MatrixGreen,
                     unfocusedTextColor = MatrixGreen
                 ),
-                maxLines = 4,
-                singleLine = false
+                maxLines = 8,
+                singleLine = false,
+                supportingText = { Text("${editedCommand.length} karakter", fontSize = 10.sp) }
             )
             TerminalCard(
                 command = editedCommand,

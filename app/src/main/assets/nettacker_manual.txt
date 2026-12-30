@@ -8,8 +8,8 @@ Perintah selalu diawali 'nettacker'. Contoh: nettacker -i contoh.com -m port_sca
 == FLAG YANG DIIZINKAN ==
 -i <target> : target tunggal (IP/domain/URL), pisahkan koma untuk banyak
 -l <file> : baca daftar target dari file
--m <modul> : modul yang dipakai; koma-separated; wildcard *_vuln, *_brute, *_scan atau 'all'
--x <modul> : kecualikan modul; koma-separated; wildcard *_vuln, *_brute diizinkan
+-m <modul> : modul yang dipakai; koma-separated; TULIS NAMA MODUL SATU PER SATU (tanpa pola wildcard)
+-x <modul> : kecualikan modul; koma-separated; TULIS NAMA MODUL SATU PER SATU (tanpa pola wildcard)
 --profile <nama> : pakai profile bawaan (kumpulan modul), mis. brute, vuln, http, backup, cve
 -s : cari dan scan subdomain target
 -r : scan semua IP dalam range (IP range)
@@ -20,7 +20,6 @@ Perintah selalu diawali 'nettacker'. Contoh: nettacker -i contoh.com -m port_sca
 -g <port> : port yang di-scan, mis. 80,443 atau 1000-1300
 -u <user> : daftar username untuk modul brute, pisahkan koma
 -p <pass> : daftar password untuk modul brute, pisahkan koma
---ping-before-scan : ping host dulu sebelum scan
 --retries <n> : jumlah retry saat koneksi timeout (default 3)
 --method-args <kv> : argumen tambahan modul, format key=value&key2=value2
 -v : log verbose
@@ -34,7 +33,7 @@ Perintah selalu diawali 'nettacker'. Contoh: nettacker -i contoh.com -m port_sca
 - DILARANG memakai -o/--output (aplikasi menambahkannya sendiri).
 - Jangan memakai flag di luar daftar di atas (mis. -L, -d, -X, -H, -W, -R, -K, -J, -U, -P, --schema, --user-agent, --graph, --set-hardware-usage, --verbose-event, --show-all-modules).
 - Tidak ada karakter shell: ; & | > < ` $ ( ) dan newline.
-- Modul -m dan -x harus ada di daftar modul di bawah (atau wildcard *_vuln, *_brute, *_scan).
+- Modul -m dan -x harus berisi nama modul eksplisit dari daftar modul di bawah, dipisah koma. Pola wildcard (tanda bintang) ditolak.
 
 == PROFIL (--profile) ==
 Profile yang tersedia (--profile <nama>): accela, adobe, aiohttp, all, apache, apache_ofbiz, apache_struts, atlassian, aviatrix, backup, brute, brute_force, cisa_kev, cisco, citrix, cloudron, coldfusion, confluence, critical_severity, crushftp, csp, cve, cve2019, cve2020, cve2021, cve2023, cve2024, cve2025, cve2026, cyberoam, drupal, exponent_cms, exposure, f5, forgerock_am, ftp, galera, geoserver, globalprotect, grafana, graphql, gurock, gurock_testrail, high_severity, hoteldruid, http, hyperflex, info, info_severity, ivanti, ivanti_connect_secure, ivanti_epmm, ivanti_ics, jenkins, jetbrains, joomla, justwriting, langflow, lfi, log4j, low_severity, majordomo, maxsite, mcp, medium_severity, memos, metabase, meteobridge, moveit, msexchange, netgenie, nextjs, nexus, nginx_ui, novnc, omigod, openam, open_redirect, paloalto, paloalto_globalprotect, paloalto_panos, panos, path_traversal, payara, phpfastcache, placeos, pop3, prestashop, qsan, rce, react2shell, reactjs, redux, reverse_lookup, router, scan, siyuan, smartermail, smartertools, smb, smtp, sonicwall, sqli, ssh, ssl, ssrf, takeover, teamcity, telnet, tieline, tjws, unauth, unauthenticated, vbulletin, vite, vuln, vulnerability, waf, wappalyzer, web, whatweb, wordpress, wp_plugin, wp_theme, wp_timethumbs, xss, zoho
@@ -179,7 +178,7 @@ zoho_cve_2021_40539_vuln : Zoho ManageEngine ADSelfService Plus version 6113 and
 cek port terbuka di 192.168.1.1 -> nettacker -i 192.168.1.1 -m port_scan -t 10
 cari subdomain contoh.com sekalian cek portnya -> nettacker -i contoh.com -s -m port_scan -t 10
 website saya bisa di-clickjacking tidak? -> nettacker -i https://contoh.com -m clickjacking_vuln -t 10
-scan semua kerentanan web tapi jangan brute force -> nettacker -i contoh.com -m *_vuln -x *_brute -t 10
+scan semua kerentanan web tapi jangan brute force -> nettacker -i contoh.com -m clickjacking_vuln,content_security_policy_vuln,content_type_options_vuln,http_cookie_vuln,http_cors_vuln,http_options_enabled_vuln,strict_transport_security_vuln,x_powered_by_vuln,x_xss_protection_vuln -t 10  (lalu tambahkan nama modul vuln lain dari DAFTAR MODUL VULN satu per satu)
 scan kerentanan kritis -> nettacker -i contoh.com --profile critical_severity -t 10
 cek header keamanan web -> nettacker -i https://contoh.com -m content_security_policy_vuln,strict_transport_security_vuln,x_xss_protection_vuln,x_powered_by_vuln -t 10
 scan port tertentu -> nettacker -i contoh.com -m port_scan -g 80,443,8080 -t 10
