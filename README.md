@@ -16,7 +16,7 @@ lewat **Chaquopy** (Python 3.11). Semua fitur berjalan lokal di perangkat, arm64
 | Nettacker sumber | `nettacker-src` = commit `295d2a4a5ce7a3257ab79aae916becb63a2ab779` (master, versi 0.4.2-dev) |
 | Nettacker terpasang (pip) | **0.4.1** (`nettacker==0.4.1`, release "QUIN") |
 | Versi di aplikasi | Chaquopy `pip install nettacker==0.4.1`, About screen menampilkan `0.4.1` |
-| APK debug | `app/build/outputs/apk/debug/app-debug.apk` — **±61,1 MB** (64.096.215 byte) |
+| APK debug | `app/build/outputs/apk/debug/app-debug.apk` — **±61,1 MB** (64.102.741 byte) |
 | Modul YAML di dalam APK | **158 file YAML** di `assets/chaquopy/requirements-common.imy`: **134 modul** (`nettacker/modules/**.yaml`) + 24 file locale (`nettacker/locale/*.yaml`) |
 | Manual di assets | `app/src/main/assets/nettacker_manual.txt` (±15,4 KB) — dibuat dari output asli `--help`, `--show-all-modules` & `--show-all-profiles` (flag list, 127 profile, 134 modul) |
 | Modul yang dikenal aplikasi | **134 modul** (sama dengan jumlah YAML modul di paket pip; `icmp_scan` dikenal tapi ditolak/di-hide di UI) |
